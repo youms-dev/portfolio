@@ -15,7 +15,10 @@ export default function Loading() {
     }, []);
 
     return (
-        <Container center>
+        <Container
+            navigation={false}
+            center
+        >
             <div className="transition-default flex flex-col items-center gap-5">
                 <Image
                     src="/img/logo.png"

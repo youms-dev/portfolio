@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { forwardRef, HTMLAttributes, memo, ReactNode } from "react";
+import { forwardRef, HTMLAttributes, memo, ReactNode, useEffect, useRef } from "react";
 import { Nav } from "./nav";
 
 interface Props extends HTMLAttributes<HTMLElement> {
@@ -9,9 +9,66 @@ interface Props extends HTMLAttributes<HTMLElement> {
     centerX?: boolean;
     centerY?: boolean;
     center?: boolean;
+    navigation?: boolean;
 }
 
-export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center, centerX, centerY, ...rest }: Props, ref) => {
+export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center, centerX, centerY, navigation = true, ...rest }: Props, ref) => {
+    const cursorRef = useRef<HTMLDivElement>(null);
+    const cursorCircleRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const cursor = cursorRef.current;
+        const circle = cursorCircleRef.current;
+
+        if (!cursor || !circle) return;
+
+        const onMouseMove = (e: MouseEvent) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            const cursorWidth = cursor.offsetWidth;
+            const cursorHeight = cursor.offsetHeight;
+            const circleWidth = circle.offsetWidth;
+            const circleHeight = circle.offsetHeight;
+
+            cursor.style.transform = `translate(${Math.max((x - (cursorWidth / 2)), 0)}px, ${Math.max((y - (cursorHeight / 2)), 0)}px)`;
+
+            circle.style.transform = `translate(${Math.max((x - (circleWidth / 2)), 0)}px, ${Math.max((y - (circleHeight / 2)), 0)}px)`;
+        }
+
+        window.addEventListener("mousemove", onMouseMove);
+
+        return () => {
+            window.removeEventListener("mousemove", onMouseMove);
+        }
+    }, []);
+
+    useEffect(() => {
+        const controller = new AbortController();
+        const items = document.querySelectorAll(".interactive") as NodeListOf<HTMLElement>;
+
+        items.forEach((item) => {
+            const onMouseEnter = () => {
+                document.documentElement.classList.add("cursor-active");
+            }
+
+            const onMouseLeave = () => {
+                document.documentElement.classList.remove("cursor-active");
+            }
+
+            item.addEventListener("mouseenter", onMouseEnter, {
+                signal: controller.signal,
+            });
+
+            item.addEventListener("mouseleave", onMouseLeave, {
+                signal: controller.signal,
+            });
+        });
+
+        return () => {
+            controller.abort();
+        }
+    }, [children]);
+
     return (
         <main
             ref={ref}
@@ -23,8 +80,29 @@ export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center
                 !center && !centerX && centerY && "justify-center",
             )}
         >
+            {/* Navigation */}
 
-            <Nav />
+            {
+                navigation && (
+                    <Nav />
+                )
+            }
+
+            {/* Custom cursor */}
+
+            <div
+                ref={cursorRef}
+                className="fixed left-0 top-0 size-1.5 bg-accent-primary rounded-full z-2000 pointer-events-none lg:group-[.cursor-active]/html:size-3"
+            />
+
+            {/* Custom cursor circle */}
+
+            <div
+                ref={cursorCircleRef}
+                className="transition-all duration-300 ease-linear fixed left-0 top-0 size-10 border border-accent-primary/50 rounded-full z-2000 pointer-events-none lg:group-[.cursor-active]/html:size-15"
+            />
+
+            {/* Kids */}
 
             {children}
         </main>

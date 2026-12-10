@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Inter, Lobster_Two } from "next/font/google";
 import LocalFonts from "next/font/local";
 import "./globals.css";
+import clsx from "clsx";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -31,7 +32,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${lobsterTwo.variable} h-full antialiased`}
+      className={clsx(
+        "group/html",
+        `${inter.variable} ${lobsterTwo.variable} h-full antialiased`,
+      )}
     >
       <body className="w-dw min-h-dvh flex flex-col bg-primary overflow-x-hidden text-text-secondary font-inter *:selection:text-white *:selection:bg-selection">
         <LanguageProvider>

@@ -16,7 +16,7 @@ interface Props {
 const NavLink = memo(({ title, active, navbarActive }: Props) => {
     return (
         <div className={clsx(
-            "group",
+            "group interactive",
             "transition-default relative w-28 h-10 flex flex-col items-center cursor-pointer active:scale-90",
             !navbarActive && "max-[1180px]:delay-200 max-[1180px]:translate-y-[-100dvh]",
         )}>
@@ -107,7 +107,10 @@ export const Nav = () => {
 
                 {/* Language & menu icon */}
 
-                <div className="transition-default flex items-center gap-5 shrink-0">
+                <div className={clsx(
+                    "interactive",
+                    "transition-default flex items-center gap-5 shrink-0",
+                )}>
 
                     {/* Language */}
 

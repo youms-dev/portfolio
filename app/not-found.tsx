@@ -11,7 +11,10 @@ export default function NotFound() {
     const router = useRouter();
 
     return (
-        <Container center>
+        <Container
+            navigation={false}
+            center
+        >
             <div className="transition-default flex flex-col items-center gap-5">
                 <FuzzyText
                     colorSplit={0}
