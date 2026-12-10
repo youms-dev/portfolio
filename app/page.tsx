@@ -1,5 +1,8 @@
-import RippleGrid from "@/components/background";
+"use client";
+
+import RippleGrid from "@/components/react-bits/background-grid/background";
 import { Container } from "@/components/container";
+import AnimatedContent from "@/components/react-bits/animated";
 
 export default function Home() {
   return (
@@ -33,6 +36,21 @@ export default function Home() {
 
         </div>
       </div>
+
+      <AnimatedContent
+        distance={100}
+        direction="vertical"
+        duration={0.8}
+        ease="power3.out"
+        blur={0}
+        stagger={0.1}
+        threshold={0.1}
+      >
+        <h2>Ship it before lunch</h2>
+        {/* <p>Every child animates in turn.</p> */}
+      </AnimatedContent>
+
+      <div className="mb-100"></div>
     </Container>
   );
 }
