@@ -1,0 +1,1 @@
+export const MOBILE_REGEX = /mobile|iphone|ipad|android|ipad|iPod/i;

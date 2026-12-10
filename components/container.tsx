@@ -2,6 +2,7 @@
 
 import clsx from "clsx";
 import { forwardRef, HTMLAttributes, memo, ReactNode } from "react";
+import { Nav } from "./nav";
 
 interface Props extends HTMLAttributes<HTMLElement> {
     children: ReactNode;
@@ -22,6 +23,9 @@ export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center
                 !center && !centerX && centerY && "justify-center",
             )}
         >
+
+            <Nav />
+
             {children}
         </main>
     );

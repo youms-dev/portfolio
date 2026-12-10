@@ -31,11 +31,13 @@ export default function NotFound() {
                     glitchMode={false}
                     glitchInterval={2000}
                     glitchDuration={200}
+                    fontSize={90}
+                    fontFamily="sans"
                 >
                     404
                 </FuzzyText>
 
-                <span className="transition-default text-3xl font-medium">
+                <span className="transition-default sm:text-3xl text-2xl font-medium">
                     {t("not_found_item_1")}
                 </span>
 

@@ -1,4 +1,11 @@
 {
     "not_found_item_1": "Page inexistante",
-    "not_found_item_2": "Retour"
+    "not_found_item_2": "Retour",
+    "nav_link_1": "Accueil",
+    "nav_link_2": "À propos",
+    "nav_link_3": "Compétences",
+    "nav_link_4": "Projets",
+    "nav_link_5": "Expérience",
+    "nav_link_6": "Services",
+    "nav_link_7": "Contact"
 }

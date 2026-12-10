@@ -1,4 +1,11 @@
 {
     "not_found_item_1": "Page not found",
-    "not_found_item_2": "Get back"
+    "not_found_item_2": "Get back",
+    "nav_link_1": "Home",
+    "nav_link_2": "About",
+    "nav_link_3": "Skills",
+    "nav_link_4": "Projects",
+    "nav_link_5": "Experience",
+    "nav_link_6": "Services",
+    "nav_link_7": "Contact"
 }
