@@ -57,7 +57,7 @@ export const Nav = () => {
     }, [i18n.language]);
 
     return (
-        <nav className="transition-default fixed top-0 min-[1300px]:w-250 w-[95%] h-20 bg-black z-1000 rounded-full translate-y-5">
+        <nav className="transition-default fixed top-0 min-[1300px]:w-250 w-[95%] h-16 bg-black z-1000 rounded-full translate-y-5">
             <div className="transition-default size-full flex justify-between max-[270px]:justify-end items-center bg-white/7 rounded-full border border-white/5 px-3 max-md:px-5">
 
                 {/* Logo */}

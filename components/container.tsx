@@ -92,14 +92,14 @@ export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center
 
             <div
                 ref={cursorRef}
-                className="fixed left-0 top-0 size-1.5 bg-accent-primary rounded-full z-2000 pointer-events-none lg:group-[.cursor-active]/html:size-3"
+                className="fixed left-0 top-0 size-1.5 max-sm:hidden bg-accent-primary rounded-full z-2000 pointer-events-none lg:group-[.cursor-active]/html:size-3"
             />
 
             {/* Custom cursor circle */}
 
             <div
                 ref={cursorCircleRef}
-                className="transition-all duration-300 ease-linear fixed left-0 top-0 size-10 border border-accent-primary/50 rounded-full z-2000 pointer-events-none lg:group-[.cursor-active]/html:size-15"
+                className="transition-all duration-300 ease-linear fixed left-0 top-0 size-10 max-sm:hidden border border-accent-primary/50 rounded-full z-2000 pointer-events-none lg:group-[.cursor-active]/html:size-15"
             />
 
             {/* Kids */}

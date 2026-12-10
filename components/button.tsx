@@ -49,9 +49,8 @@ export const Button = memo(forwardRef<HTMLButtonElement, Props>(({ rounded = 12,
             y = e.clientY;
             container.classList.remove("transition-default");
             container.style.transition = "none";
-            document.documentElement.classList.add("cursor-active");
         }
-        
+
         const onMouseMove = (e: MouseEvent) => {
             if (isMobile) return;
             const distanceX = e.clientX - x;
@@ -59,14 +58,13 @@ export const Button = memo(forwardRef<HTMLButtonElement, Props>(({ rounded = 12,
 
             container.style.transform = `translate(${distanceX * .2}px, ${distanceY * .2}px)`;
         }
-        
+
         const onMouseLeave = () => {
             x = 0;
             y = 0;
             container.style.transition = `all .2s ease-in-out`;
             container.style.transform = `translate(0px, 0px)`;
             container.classList.add("transition-default");
-            document.documentElement.classList.remove("cursor-active");
         }
 
         const checkIsMobile = () => {
@@ -94,26 +92,24 @@ export const Button = memo(forwardRef<HTMLButtonElement, Props>(({ rounded = 12,
             ref={buttonRef}
             style={style}
             className={clsx(
-                "group",
+                "group interactive",
                 "transition-default relative cursor-pointer active:scale-90",
             )}
         >
             <div
                 ref={ref}
                 style={style}
-                className="transition-default absolute bg-black"
+                className="transition-default absolute left-0 top-0 bg-black"
             >
                 <div
                     style={style}
                     className={clsx(
-                        "transition-default overflow-hidden flex justify-center items-center",
+                        "transition-default overflow-hidden flex justify-center items-center px-3",
                         variant == 1 && "bg-primary border border-accent-primary/20 lg:hover:bg-tertiary",
                         variant == 2 && "bg-accent-primary",
                     )}
                 >
-                    <span className="text-2xl text-black font-bold">
-                        {children}
-                    </span>
+                    {children}
                 </div>
             </div>
         </button>

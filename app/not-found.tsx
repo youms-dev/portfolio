@@ -55,7 +55,7 @@ export default function NotFound() {
                         }
                     }}
                 >
-                    <span className="transition-default text-xl text-black">
+                    <span className="transition-default text-xl text-black font-bold">
                         {t("not_found_item_2")}
                     </span>
                 </Button>
