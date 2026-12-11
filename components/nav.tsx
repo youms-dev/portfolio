@@ -4,7 +4,7 @@ import { useLanguage } from "@/hooks/use-language";
 import { formatString } from "@/utils/tools";
 import clsx from "clsx";
 import Image from "next/image";
-import { memo, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 interface Props {
@@ -56,6 +56,11 @@ export const Nav = () => {
         );
     }, [i18n.language]);
 
+    const toggleNavbar = useCallback(() => {
+        random.current = Math.random();
+        setNavbarActive(prev => !prev);
+    }, []);
+
     return (
         <nav className="transition-default fixed top-0 min-[1300px]:w-250 w-[95%] h-16 bg-black z-1000 rounded-full translate-y-5">
             <div className="transition-default size-full flex justify-between max-[270px]:justify-end items-center bg-white/7 rounded-full border border-white/5 px-3 max-md:px-5">
@@ -86,7 +91,12 @@ export const Nav = () => {
                     !navbarActive && random.current >= .5 && "max-[1180px]:animate-[navbar-right-fall_1s_1_ease-in-out]",
                     !navbarActive && random.current < .5 && "max-[1180px]:animate-[navbar-left-fall_1s_1_ease-in-out]",
                 )}>
-                    <div className="transition-default min-[400px]:max-[1180px]:w-80 max-[400px]:w-[85%] max-[1180px]:h-100 bg-black max-[1180px]:rounded-2xl">
+                    <div
+                        onClick={toggleNavbar}
+                        className="transition-default absolute left-0 top-0 size-full min-[1180px]:hidden"
+                    />
+
+                    <div className="transition-default min-[400px]:max-[1180px]:w-80 max-[400px]:w-[85%] max-[1180px]:h-100 bg-black max-[1180px]:rounded-2xl z-1">
                         <div className={clsx(
                             "scrollbar-invisible",
                             "transition-default size-full flex max-[1180px]:flex-col items-center max-[1180px]:gap-3 bg-white/7 max-[1180px]:overflow-y-auto max-[1180px]:py-5 max-[1180px]:rounded-2xl max-[1180px]:shadow-lg max-[1180px]:shadow-black/30",
@@ -148,10 +158,7 @@ export const Nav = () => {
                     {/* Menu icon */}
 
                     <div
-                        onClick={() => {
-                            random.current = Math.random();
-                            setNavbarActive(prev => !prev);
-                        }}
+                        onClick={toggleNavbar}
                         className="transition-default relative min-[1180px]:hidden size-6 flex flex-col justify-center items-end gap-1 shrink-0 cursor-pointer sm:mr-5 active:scale-90"
                     >
                         <div className={clsx(

@@ -3,7 +3,8 @@
 import { Button } from "@/components/button";
 import { Container } from "@/components/container";
 import AnimatedContent from "@/components/react-bits/animated";
-import RippleGrid from "@/components/react-bits/background-grid/background";
+import RippleGrid from "@/components/react-bits/background";
+import ReflectiveCard from "@/components/react-bits/reflective-card";
 import TextType from "@/components/react-bits/typed-text";
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
@@ -77,17 +78,17 @@ export default function Home() {
           blur={0}
           stagger={0.1}
           threshold={0.1}
-          className="transition-default absolute left-0 top-0 min-[1300px]:w-325 w-full min-h-full z-1 bg-primary/80 pt-30 px-20"
+          className="transition-default absolute left-0 top-0 min-[1300px]:w-325 w-full min-h-full flex justify-between z-1 bg-primary/80 pt-30 md:px-20 px-5"
         >
 
           {/* Left side */}
 
-          <div className="transition-default w-1/2 flex flex-col">
+          <div className="transition-default min-[1000px]:w-1/2 w-full flex flex-col">
             <span className="transition-default text-xl">
               {t("home_item_1")}
             </span>
 
-            <div className="transition-default flex gap-5 mt-3">
+            <div className="transition-default flex flex-wrap gap-5 mt-3">
               <div className="transition-default w-max flex flex-col gap-3">
                 <span className="transition-default text-6xl font-bold text-accent-primary font-lobster-two tracking-widest">
                   {String(process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? "").split(" ").shift() ?? ""}
@@ -96,7 +97,7 @@ export default function Home() {
                 <div className="transition-default w-full h-0.5 bg-accent-primary/80" />
               </div>
 
-              <span className="transition-default text-6xl font-bold text-white/90 font-lobster-two tracking-widest">
+              <span className="transition-default text-6xl font-bold text-white/90 font-lobster-two tracking-widest text-nowrap">
                 {String(process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? "").split(" ").pop() ?? ""}
               </span>
             </div>
@@ -121,7 +122,7 @@ export default function Home() {
               />
             </div>
 
-            <p className="transition-default mt-10">
+            <p className="transition-default mt-10 max-sm:mb-5">
               {t("home_item_2")}
             </p>
 
@@ -157,6 +158,34 @@ export default function Home() {
                 <FaDownload className="transition-default text-accent-primary ml-2 translate-y-[1.5px] lg:group-hover:translate-x-1.5" />
               </button>
             </div>
+          </div>
+
+          {/* Right side */}
+
+          <div className="transition-default w-80 h-100 max-[1000px]:hidden">
+            <ReflectiveCard
+              name={process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? ""}
+              role={t("home_typed_item_1")}
+              webcam={false}
+              tint="#ffffff"
+              metalness={1}
+              roughness={0.3}
+              blurStrength={6}
+              shine={1}
+              glare={0.5}
+              grayscale={1}
+              warp={0.6}
+              warpScale={1}
+              bevel={30}
+              tiltStrength={12}
+              radius={24}
+              enableTilt
+              intro
+              width="100%"
+              height="100%"
+              idLabel="Email"
+              idValue={process.env.NEXT_PUBLIC_DEVELOPER_EMAIL}
+            />
           </div>
         </AnimatedContent>
       </div>

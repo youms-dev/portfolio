@@ -1,6 +1,7 @@
 'use client';
 
 import { memo, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { FaCheck, FaFingerprint } from 'react-icons/fa6';
 
 export interface ReflectiveCardProps {
     name?: string;
@@ -142,7 +143,6 @@ const BODY_STYLE: CSSProperties = {
 
 const TILE_STYLE: CSSProperties = {
     borderRadius: 'var(--rc-tile-radius)',
-    background: 'var(--rc-tile)',
     boxShadow: 'var(--rc-tile-shadow)',
     color: 'var(--rc-muted)'
 };
@@ -1144,21 +1144,27 @@ const ReflectiveCard = ({
             className={`relative box-border max-w-full touch-pan-y select-none ${className}`.trim()}
             style={{ ...cardStyle, ...style }}
         >
-            <div ref={bodyRef} className="relative box-border h-full w-full overflow-hidden" style={BODY_STYLE}>
+            <div ref={bodyRef} className="relative box-border h-full w-full flex flex-col overflow-hidden" style={BODY_STYLE}>
+                <div className="absolute size-30 flex justify-center items-center z-1 shrink-0 self-center translate-y-20 rounded-full">
+                    <span className="transition-default text-8xl font-rye text-accent-primary">
+                        YL
+                    </span>
+                </div>
+
                 <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" aria-hidden="true" />
-                <div className="relative z-1 box-border flex h-full flex-col p-(--rc-pad)">
+                <div className="relative z-[1] box-border flex h-full flex-col p-[var(--rc-pad)]">
                     {children ?? (
                         <>
                             {(badge || status) && (
                                 <div className="flex items-center gap-3 text-[13px] leading-5">
                                     {badge && (
-                                        <span className="inline-flex items-center gap-1.5 font-medium text-(--rc-ink)">
-                                            {/* <HugeiconsIcon icon={CheckmarkBadge01Icon} size={16} strokeWidth={1.8} /> */}
+                                        <span className="inline-flex items-center gap-1.5 font-medium [color:var(--rc-ink)]">
+                                            <FaCheck className="size-4" />
                                             {badge}
                                         </span>
                                     )}
                                     {status && (
-                                        <span className="ml-auto inline-flex items-center gap-2 text-(--rc-muted)">
+                                        <span className="ml-auto inline-flex items-center gap-2 [color:var(--rc-muted)]">
                                             <span className="h-1.5 w-1.5 rounded-full [background:var(--rc-status)]" />
                                             {status}
                                         </span>
@@ -1167,37 +1173,38 @@ const ReflectiveCard = ({
                             )}
                             <div className="mt-auto">
                                 {name && (
-                                    <h3 className="m-0 text-[24px] font-medium leading-[1.15] tracking-[-0.02em] text-(--rc-ink) text-balance">
+                                    <h3 className="m-0 text-[24px] font-medium leading-[1.15] tracking-[-0.02em] [color:var(--rc-ink)] [text-wrap:balance]">
                                         {name}
                                     </h3>
                                 )}
-                                {role && <p className="mb-0 mt-1 text-[14px] leading-[1.4] text-(--rc-muted)">{role}</p>}
+                                {role && <p className="mb-0 mt-1 text-[14px] leading-[1.4] [color:var(--rc-muted)]">{role}</p>}
                             </div>
                             {(idLabel || idValue) && (
                                 <div className="mt-6 flex items-end justify-between gap-4">
                                     <div className="flex min-w-0 flex-col gap-1">
-                                        {idLabel && <span className="text-[12px] leading-4 text-(--rc-muted)">{idLabel}</span>}
+                                        {idLabel && <span className="text-[12px] leading-4 [color:var(--rc-muted)]">{idLabel}</span>}
                                         {idValue && (
-                                            <span className="overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[15px] leading-5 tracking-[0.02em] tabular-nums text-(--rc-ink)">
+                                            <span className="overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[15px] leading-5 tracking-[0.02em] tabular-nums [color:var(--rc-ink)]">
                                                 {idValue}
                                             </span>
                                         )}
                                     </div>
                                     <span
-                                        className="relative box-border flex h-11 w-11 flex-none items-center justify-center"
                                         style={TILE_STYLE}
+                                        className="relative box-border flex h-11 w-11 flex-none items-center justify-center bg-tertiary"
                                     >
                                         <span className="pointer-events-none absolute inset-0 rounded-[inherit]" style={TILE_RIM_STYLE} />
-                                        {/* <HugeiconsIcon icon={FingerPrintIcon} size={22} strokeWidth={1.6} /> */}
+                                        <FaFingerprint className="size-5.5 text-accent-primary" />
                                     </span>
                                 </div>
                             )}
                         </>
                     )}
                 </div>
-                <span className="pointer-events-none absolute inset-0 z-2 rounded-[inherit]" style={RIM_STYLE} />
+
+                <span className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit]" style={RIM_STYLE} />
             </div>
-            {/* <video
+            <video
                 ref={videoRef}
                 className="pointer-events-none absolute left-0 top-0 h-px w-px opacity-0"
                 muted
@@ -1212,7 +1219,7 @@ const ReflectiveCard = ({
                 muted
                 playsInline
                 aria-hidden="true"
-            /> */}
+            />
         </div>
     );
 };

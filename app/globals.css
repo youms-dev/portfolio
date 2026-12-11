@@ -14,7 +14,10 @@
 }
 
 @theme inline {
+  --font-inter: var(--font-inter);
   --font-lobster-two: var(--font-lobster-two);
+  --font-space-grotesk: var(--font-space-grotesk);
+  --font-rye: var(--font-rye);
   --color-primary: var(--bg-primary);
   --color-secondary: var(--bg-secondary);
   --color-tertiary: var(--bg-tertiary);
