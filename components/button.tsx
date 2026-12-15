@@ -7,8 +7,8 @@ import { forwardRef, HTMLAttributes, memo, ReactNode, useEffect, useRef } from "
 interface Props extends HTMLAttributes<HTMLButtonElement> {
     rounded?: number;
     variant?: 1 | 2;
-    width?: number;
-    height?: number;
+    width?: number | `${string}%`;
+    height?: number | `${string}%`;
     children: ReactNode;
 }
 

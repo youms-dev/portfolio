@@ -2,7 +2,7 @@ import { LanguageProvider } from "@/hooks/use-language";
 import { formatString } from "@/utils/tools";
 import clsx from "clsx";
 import type { Metadata } from "next";
-import { Inter, Lobster_Two, Space_Grotesk, Rye } from "next/font/google";
+import { Inter, Lobster_Two, Space_Grotesk, Rye, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -27,6 +27,11 @@ const rye = Rye({
   subsets: ["latin"],
 });
 
+const jetBrainsMono = JetBrains_Mono({
+  variable: "--font-jet-brains-mono",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: `${formatString(process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? "")} | Full-Stack Developer`,
   description: "Explore the portfolio of Youms, a full-stack developer passionate about building modern, scalable, and user-focused web and mobile applications. Discover selected projects, technical expertise, and professional experience.",
@@ -39,8 +44,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       suppressHydrationWarning
       className={clsx(
+        inter.variable,
+        lobsterTwo.variable,
+        spaceGrotesk.variable,
+        rye.variable,
+        jetBrainsMono.variable,
         "group/html",
-        `${inter.variable} ${lobsterTwo.variable} ${spaceGrotesk.variable} ${rye.variable} h-full antialiased`,
+        "h-full antialiased",
       )}
     >
       <body className="w-dw min-h-dvh flex flex-col bg-primary overflow-x-hidden text-text-secondary font-inter *:selection:text-white *:selection:bg-selection">

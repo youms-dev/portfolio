@@ -11,6 +11,10 @@
   --text-primary: #e8e6e3;
   --text-secondary: #8a8780;
   --text-muted: #55534e;
+  --text-keyword: #c9a0dc;
+  --text-function: #d4cec4;
+  --text-property: #b8c4cf;;
+  --text-string: #a3b899;;
 }
 
 @theme inline {
@@ -18,6 +22,7 @@
   --font-lobster-two: var(--font-lobster-two);
   --font-space-grotesk: var(--font-space-grotesk);
   --font-rye: var(--font-rye);
+  --font-jet-brains-mono: var(--font-jet-brains-mono);
   --color-primary: var(--bg-primary);
   --color-secondary: var(--bg-secondary);
   --color-tertiary: var(--bg-tertiary);
@@ -27,6 +32,10 @@
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
+  --color-keyword: var(--text-keyword);
+  --color-function: var(--text-function);
+  --color-property: var(--text-property);
+  --color-string: var(--text-string);
 }
 
 @utility transition-default {
@@ -69,5 +78,14 @@
 
   100% {
     transform: rotate(0deg);
+  }
+}
+
+@keyframes carousel {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-25%);
   }
 }

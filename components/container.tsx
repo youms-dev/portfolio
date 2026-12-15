@@ -1,7 +1,9 @@
 "use client";
 
+import { MOBILE_REGEX } from "@/contants/regex";
+import { SectionsRefs } from "@/types/navigation";
 import clsx from "clsx";
-import { forwardRef, HTMLAttributes, memo, ReactNode, useEffect, useRef } from "react";
+import { forwardRef, HTMLAttributes, memo, ReactNode, useEffect, useRef, useState } from "react";
 import { Nav } from "./nav";
 
 interface Props extends HTMLAttributes<HTMLElement> {
@@ -10,11 +12,13 @@ interface Props extends HTMLAttributes<HTMLElement> {
     centerY?: boolean;
     center?: boolean;
     navigation?: boolean;
+    refs?: SectionsRefs;
 }
 
-export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center, centerX, centerY, navigation = true, ...rest }: Props, ref) => {
+export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center, centerX, centerY, navigation = true, refs, ...rest }: Props, ref) => {
     const cursorRef = useRef<HTMLDivElement>(null);
     const cursorCircleRef = useRef<HTMLDivElement>(null);
+    const [displayed, setDisplayed] = useState<boolean>(false);
 
     useEffect(() => {
         const cursor = cursorRef.current;
@@ -69,6 +73,20 @@ export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center
         }
     }, [children]);
 
+    useEffect(() => {
+        const onResize = () => {
+            setDisplayed(!MOBILE_REGEX.test(navigator.userAgent));
+        }
+
+        onResize();
+
+        window.addEventListener("resize", onResize);
+
+        return () => {
+            window.removeEventListener("resize", onResize);
+        }
+    }, []);
+
     return (
         <main
             ref={ref}
@@ -84,7 +102,7 @@ export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center
 
             {
                 navigation && (
-                    <Nav />
+                    <Nav refs={refs} />
                 )
             }
 
@@ -92,14 +110,20 @@ export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center
 
             <div
                 ref={cursorRef}
-                className="fixed left-0 top-0 size-1.5 max-sm:hidden bg-accent-primary rounded-full z-2000 pointer-events-none lg:group-[.cursor-active]/html:size-3"
+                className={clsx(
+                    "fixed left-0 top-0 size-1.5 bg-accent-primary rounded-full z-2000 pointer-events-none lg:group-[.cursor-active]/html:size-3",
+                    !displayed && "hidden",
+                )}
             />
 
             {/* Custom cursor circle */}
 
             <div
                 ref={cursorCircleRef}
-                className="transition-all duration-300 ease-linear fixed left-0 top-0 size-10 max-sm:hidden border border-accent-primary/50 rounded-full z-2000 pointer-events-none lg:group-[.cursor-active]/html:size-15"
+                className={clsx(
+                    "transition-all duration-300 ease-linear fixed left-0 top-0 size-10 border border-accent-primary/50 rounded-full z-2000 pointer-events-none lg:group-[.cursor-active]/html:size-15",
+                    !displayed && "hidden",
+                )}
             />
 
             {/* Kids */}

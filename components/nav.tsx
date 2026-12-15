@@ -1,19 +1,20 @@
 "use client";
 
 import { useLanguage } from "@/hooks/use-language";
+import { SectionsRefs } from "@/types/navigation";
 import { formatString } from "@/utils/tools";
 import clsx from "clsx";
 import Image from "next/image";
-import { memo, useCallback, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-interface Props {
+interface NavLinkProps {
     title: string;
     active: boolean;
     navbarActive: boolean;
 }
 
-const NavLink = memo(({ title, active, navbarActive }: Props) => {
+const NavLink = memo(({ title, active, navbarActive }: NavLinkProps) => {
     return (
         <div className={clsx(
             "group interactive",
@@ -43,7 +44,11 @@ const NavLink = memo(({ title, active, navbarActive }: Props) => {
     );
 });
 
-export const Nav = () => {
+interface Props {
+    refs?: SectionsRefs;
+}
+
+export const Nav = ({ refs }: Props) => {
     const { t, i18n } = useTranslation();
     const { changeLanguage } = useLanguage();
     const [navbarActive, setNavbarActive] = useState<boolean>(false);
@@ -61,8 +66,12 @@ export const Nav = () => {
         setNavbarActive(prev => !prev);
     }, []);
 
+    useEffect(() => {
+        console.log(refs);
+    }, []);
+
     return (
-        <nav className="transition-default fixed top-0 min-[1300px]:w-250 w-[95%] h-16 bg-black z-1000 rounded-full translate-y-5">
+        <nav className="transition-default fixed top-0 min-[1300px]:w-280 w-[95%] h-16 bg-black z-1000 rounded-full translate-y-5">
             <div className="transition-default size-full flex justify-between max-[270px]:justify-end items-center bg-white/7 rounded-full border border-white/5 px-3 max-md:px-5">
 
                 {/* Logo */}
@@ -106,7 +115,7 @@ export const Nav = () => {
                                     <NavLink
                                         key={i}
                                         title={l}
-                                        active={i == 0}
+                                        active={i == 2}
                                         navbarActive={navbarActive}
                                     />
                                 ))
