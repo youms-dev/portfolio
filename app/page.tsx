@@ -6,13 +6,18 @@ import AnimatedContent from "@/components/react-bits/animated";
 import RippleGrid from "@/components/react-bits/background";
 import DecryptedText from "@/components/react-bits/decrypted-text";
 import ReflectiveCard from "@/components/react-bits/reflective-card";
+import ShinyText from "@/components/react-bits/shiny-text";
+import SpotlightCard from "@/components/react-bits/spotlight-card";
 import TextType from "@/components/react-bits/typed-text";
+import { PROJECTS, ProjectType } from "@/contants/projects";
 import { formatString } from "@/utils/tools";
 import clsx from "clsx";
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FaDownload, FaLongArrowAltRight } from "react-icons/fa";
+import { GoArrowUpRight } from "react-icons/go";
 
 const TECHS = [
   "Expo",
@@ -43,7 +48,226 @@ const SKILLS = [
   "React native",
   "TailwindCSS",
   "Spring boot",
-]
+];
+
+const FILTER_TECHS = [
+  {
+    name: "NestJS",
+    category: 2,
+    img: "/img/techs/nestjs.webp",
+  },
+  {
+    name: "Laravel",
+    category: 2,
+    img: "/img/techs/laravel.webp",
+  },
+  {
+    name: "HTML5",
+    category: 1,
+    img: "/img/techs/html.webp",
+  },
+  {
+    name: "CSS3",
+    category: 1,
+    img: "/img/techs/css.webp",
+  },
+  {
+    name: "Javascript",
+    category: 1,
+    img: "/img/techs/javascript.webp",
+  },
+  {
+    name: "Typescript",
+    category: 1,
+    img: "/img/techs/typescript.webp",
+  },
+  {
+    name: "React",
+    category: 1,
+    img: "/img/techs/react.webp",
+  },
+  {
+    name: "Next.js",
+    category: 1,
+    img: "/img/techs/nextjs.webp",
+  },
+  {
+    name: "Tailwind CSS",
+    category: 1,
+    img: "/img/techs/tailwindcss.webp",
+  },
+  {
+    name: "PHP",
+    category: 2,
+    img: "/img/techs/php.webp",
+  },
+  {
+    name: "Prisma",
+    category: 5,
+    img: "/img/techs/prisma.webp",
+  },
+  {
+    name: "TypeORM",
+    category: 5,
+    img: "/img/techs/typeorm.webp",
+  },
+  {
+    name: "React native",
+    category: 3,
+    img: "/img/techs/reactnative.webp",
+  },
+  {
+    name: "Expo",
+    category: 3,
+    img: "/img/techs/expo.webp",
+  },
+  {
+    name: "PostgreSQL",
+    category: 4,
+    img: "/img/techs/postgresql.webp",
+  },
+  {
+    name: "MySQL",
+    category: 4,
+    img: "/img/techs/mysql.webp",
+  },
+  {
+    name: "SQLite",
+    category: 4,
+    img: "/img/techs/sqlite.webp",
+  },
+  {
+    name: "Git",
+    category: 5,
+    img: "/img/techs/git.webp",
+  },
+  {
+    name: "Github",
+    category: 5,
+    img: "/img/techs/github.webp",
+  },
+  {
+    name: "Gitlab",
+    category: 5,
+    img: "/img/techs/gitlab.webp",
+  },
+  {
+    name: "Kotlin",
+    category: 3,
+    img: "/img/techs/kotlin.webp",
+  },
+  {
+    name: "Spring boot",
+    category: 2,
+    img: "/img/techs/springboot.webp",
+  },
+];
+
+interface CardProps {
+  project: ProjectType;
+}
+
+const Card = memo(({ project }: CardProps) => {
+  const { t, i18n } = useTranslation();
+  const [expand, setExpand] = useState<boolean>(false);
+
+  return (
+    <div className={clsx(
+      "group/card",
+      "transition-default relative flex flex-col items-center bg-secondary border border-white/10 rounded-2xl py-2 overflow-hidden",
+      expand ? "pb-20" : "max-h-100",
+    )}>
+      <div className={clsx(
+        "transition-default absolute w-full flex justify-center px-5 pt-2 pointer-events-none",
+        expand ? "h-[30%]" : "h-[50%]",
+      )}>
+        <div className="transition-default relative size-full">
+          <Image
+            src={project.img}
+            alt={`${project.name} logo`}
+            fill
+            sizes="(max-width: 800px) 50vw, 100vw"
+            loading="eager"
+            className="transition-default aspect-video"
+          />
+        </div>
+      </div>
+
+      <div className={clsx(
+        "transition-default absolute bottom-0 w-full h-full bg-linear-to-t from-secondary to-secondary/20 z-1 pointer-events-none",
+        expand ? "from-70%" : "from-55%",
+      )} />
+
+      <div className={clsx(
+        "transition-default w-full min-h-full flex flex-col items-center z-2 px-5",
+        expand ? "pt-45" : "pt-35",
+      )}>
+        <div className="transition-default w-full flex justify-end">
+          <Link
+            href={project.links ? project.links.demo : ""}
+            target="blank"
+            className={clsx(
+              "group",
+              "transition-default flex justify-center items-center gap-1 bg-white/90 px-3 py-1 rounded-full shadow-lg shadow-black/30 active:scale-90",
+              !project.links?.demo ? "opacity-0 pointer-events-none" : "md:opacity-0 md:translate-y-full md:group-hover/card:opacity-100 md:group-hover/card:translate-y-0",
+            )}
+          >
+            <span className="transition-default text-black font-medium text-sm lg:group-hover:-translate-x-0.5">
+              Demo
+            </span>
+
+            <GoArrowUpRight className="transition-default text-black lg:group-hover:translate-x-1 lg:group-hover:-translate-y-px" />
+          </Link>
+        </div>
+
+        <div className="transition-default w-full flex flex-wrap gap-3 mt-3">
+          {
+            project.techs.map(((tech, i) => {
+              return (
+                <div
+                  key={i}
+                  className="transition-default flex justify-center items-center px-3 py-1 bg-tertiary/80 rounded-3xl border border-white/5"
+                >
+                  <span className="transition-default text-xs font-medium">
+                    {tech}
+                  </span>
+                </div>
+              );
+            }))
+          }
+        </div>
+
+        <div className="transition-default w-full flex flex-col gap-3 mt-3">
+          <span className="transition-default text-white font-bold">
+            {project.name}
+          </span>
+
+          <p>
+            {project.description[i18n.language == "fr" ? "fr" : "en"]}
+          </p>
+        </div>
+
+        <div className="transition-default absolute bottom-0 w-full flex justify-end z-1 bg-linear-to-t from-secondary from-40% via-secondary/50 via-80% to-transparent px-3 py-5">
+          <Button
+            width={80}
+            height={25}
+            variant={2}
+            rounded={9999}
+            onClick={() => setExpand(prev => !prev)}
+          >
+            <span className="transition-default text-black font-medium text-sm">
+              {expand ?
+                t("projects_item_5")
+                :
+                t("projects_item_4")
+              }
+            </span>
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+});
 
 export default function Home() {
   const [firstSectionHeight, setFirstSectionHeight] = useState<number>(0);
@@ -52,12 +276,20 @@ export default function Home() {
   const [repeat, setRepeat] = useState<number>(2);
   const techsResizeTimeout = useRef<ReturnType<typeof setTimeout>>(null);
   const homeRef = useRef<HTMLDivElement>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const aboutRef = useRef<HTMLDivElement>(null);
+  const methodologyRef = useRef<HTMLDivElement>(null);
   const skillsRef = useRef<HTMLDivElement>(null);
   const projectsRef = useRef<HTMLDivElement>(null);
   const experienceRef = useRef<HTMLDivElement>(null);
   const servicesRef = useRef<HTMLDivElement>(null);
   const contactRef = useRef<HTMLDivElement>(null);
+  const [activeFilter, setActiveFilter] = useState<number | null>(null);
+
+  const displayedTechs = useMemo(() => {
+    if (!activeFilter) return FILTER_TECHS;
+    return FILTER_TECHS.filter(t => t.category == activeFilter);
+  }, [activeFilter]);
 
   useEffect(() => {
     const onResize = () => {
@@ -107,7 +339,9 @@ export default function Home() {
       centerX
       refs={{
         homeRef,
+        carouselRef,
         aboutRef,
+        methodologyRef,
         skillsRef,
         projectsRef,
         experienceRef,
@@ -152,7 +386,7 @@ export default function Home() {
 
         <div className="transition-default absolute left-0 top-0 size-full bg-primary/70 z-1" />
 
-        <div className="transition-default min-[1300px]:w-325 w-full min-h-full flex justify-between items-center z-2 md:px-20 px-5">
+        <div className="transition-default min-[1300px]:w-325 w-full min-h-full flex justify-between items-center z-2 md:px-20 px-5 pt-17.5">
 
           {/* Left side */}
 
@@ -163,9 +397,26 @@ export default function Home() {
 
             <div className="transition-default flex flex-wrap gap-5 mt-3">
               <div className="transition-default w-max flex flex-col gap-3">
-                <span className="transition-default text-6xl font-bold text-accent-primary font-lobster-two tracking-widest">
-                  {String(process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? "").split(" ").shift() ?? ""}
-                </span>
+                <ShinyText
+                  text={String(process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? "").split(" ").shift() ?? ""}
+                  color="#c8c2b8"
+                  shineColor="#ffffff"
+                  speed={2}
+                  shineWidth={40}
+                  softness={0.8}
+                  trigger="loop"
+                  delay={0}
+                  angle={120}
+                  bands={1}
+                  glow={0}
+                  direction="left"
+                  easing="smooth"
+                  yoyo
+                  followPointer
+                  pauseOnHover={false}
+                  disabled={false}
+                  className="transition-default text-6xl font-bold text-accent-primary font-lobster-two tracking-widest"
+                />
 
                 <div className="transition-default w-full h-0.5 bg-accent-primary/80" />
               </div>
@@ -199,8 +450,8 @@ export default function Home() {
               {t("home_item_2")}
             </p>
 
-            <div className="transition-default w-full flex max-sm:flex-col flex-wrap items-center gap-5 mt-5">
-              <div className="transition-default sm:w-45 w-full">
+            <div className="transition-default w-full flex max-[500px]:flex-col flex-wrap items-center gap-5 mt-5">
+              <div className="transition-default min-[500px]:w-45 w-full">
                 <Button
                   variant={2}
                   width="100%"
@@ -214,7 +465,7 @@ export default function Home() {
                 </Button>
               </div>
 
-              <div className="transition-default sm:w-40 w-full">
+              <div className="transition-default min-[500px]:w-40 w-full">
                 <Button
                   variant={1}
                   width="100%"
@@ -227,7 +478,10 @@ export default function Home() {
               </div>
 
               <button
-                className="transition-default sm:w-40 w-full h-12 flex justify-center items-center gap-3 cursor-pointer shrink-0 rounded-full lg:hover:bg-tertiary lg:hover:gap-5 active:scale-90"
+                className={clsx(
+                  "interactive",
+                  "transition-default min-[500px]:w-40 w-full h-12 flex justify-center items-center gap-3 cursor-pointer shrink-0 rounded-full lg:hover:bg-tertiary lg:hover:gap-5 active:scale-90",
+                )}
               >
                 <span className="transition-default text-accent-primary font-medium">
                   {t("home_item_5")}
@@ -270,11 +524,13 @@ export default function Home() {
 
       {/* Section 2 -- Carousel */}
 
-      <div className={clsx(
-        "scrollbar-invisible",
-        "transition-default w-full h-20 flex bg-secondary overflow-x-auto overflow-y-hidden border-y border-y-accent-primary/10 pointer-events-none select-none",
-      )
-      } >
+      <div
+        ref={carouselRef}
+        className={clsx(
+          "scrollbar-invisible",
+          "transition-default w-full h-20 flex bg-secondary overflow-x-auto overflow-y-hidden border-y border-y-accent-primary/10 pointer-events-none select-none",
+        )}
+      >
         <div className="transition-default w-max flex items-center gap-5 animate-[carousel_20s_infinite_linear]">
           {
             Array(repeat).fill(0).map((_, i) => (
@@ -299,7 +555,10 @@ export default function Home() {
 
       {/* Section 3 -- About */}
 
-      <div className="transition-default relative w-full min-h-dvh flex flex-col items-center mt-20" >
+      <div
+        ref={aboutRef}
+        className="transition-default relative w-full flex flex-col items-center mt-20"
+      >
         <div className="transition-default max-w-full flex items-center">
           <div className="transition-default w-8 h-px bg-accent-primary/80 shrink-0" />
 
@@ -318,8 +577,10 @@ export default function Home() {
           blur={0}
           stagger={0.1}
           threshold={0.1}
-          className="transition-default min-[1300px]:w-325 w-full min-h-full flex flex-col items-center mt-5"
+          className="transition-default relative min-[1300px]:w-325 w-full min-h-full flex flex-col items-center mt-5"
         >
+          <div className="transition-default absolute bottom-0 w-full h-0.5 bg-linear-to-r from-transparent from-20% via-accent-primary/20 to-transparent to-80% translate-y-25" />
+
           <AnimatedContent
             distance={100}
             direction="vertical"
@@ -328,9 +589,9 @@ export default function Home() {
             blur={0}
             stagger={0.2}
             threshold={0.1}
-            className="transition-default w-full flex flex-col items-center gap-8 mt-5"
+            className="transition-default w-full flex flex-col items-center gap-8 mt-5 px-3"
           >
-            <h2 className="transition-default text-5xl text-white/90 font-space-grotesk text-center font-bold">
+            <h2 className="transition-default text-[clamp(30px,3.5vw,55px)] text-white/90 font-space-grotesk text-center font-bold">
               <DecryptedText
                 text={t("about_item_2")}
                 animateOn="view"
@@ -351,12 +612,21 @@ export default function Home() {
               />
             </h2>
 
-            <span className="transition-default text-lg">
+            <span className="transition-default text-lg text-center">
               {t("about_item_3")}
             </span>
           </AnimatedContent>
 
-          <div className="transition-default w-full flex max-[870px]:flex-col-reverse min-[870px]:justify-between max-[870px]:items-center gap-10 min-[1000px]:px-20 sm:px-10 px-5 min-[870px]:mt-15 mt-10">
+          <AnimatedContent
+            distance={100}
+            direction="vertical"
+            duration={0.1}
+            ease="elastic.out(1, 0.5)"
+            blur={0}
+            stagger={0.2}
+            threshold={0.1}
+            className="transition-default w-full flex max-[870px]:flex-col-reverse min-[870px]:justify-between max-[870px]:items-center gap-10 min-[1000px]:px-20 sm:px-10 px-5 min-[870px]:mt-15 mt-10"
+          >
 
             {/* Left side */}
 
@@ -593,7 +863,10 @@ export default function Home() {
                   </span>
 
                   <span className="transition-default text-sm">
-                    <Link href={`mailto:"${formatString(process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? "")}" <${(process.env.NEXT_PUBLIC_DEVELOPER_EMAIL ?? "").toLowerCase()}>`}>
+                    <Link
+                      href={`mailto:"${formatString(process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? "")}" <${(process.env.NEXT_PUBLIC_DEVELOPER_EMAIL ?? "").toLowerCase()}>`}
+                      className="interactive"
+                    >
                       <span className="transition-default text-sm text-string">
                         "{process.env.NEXT_PUBLIC_DEVELOPER_EMAIL}"
                       </span>
@@ -625,7 +898,10 @@ export default function Home() {
                   </span>
 
                   <span className="transition-default text-sm">
-                    <Link href={`tel:${(process.env.NEXT_PUBLIC_DEVELOPER_PHONE ?? "").replaceAll(" ", "")}`}>
+                    <Link
+                      href={`tel:${(process.env.NEXT_PUBLIC_DEVELOPER_PHONE ?? "").replaceAll(" ", "")}`}
+                      className="interactive"
+                    >
                       <span className="transition-default text-sm text-string">
                         "{process.env.NEXT_PUBLIC_DEVELOPER_PHONE}"
                       </span>
@@ -653,7 +929,16 @@ export default function Home() {
 
             {/* Right side */}
 
-            <div className="transition-default w-full flex flex-col items-center">
+            <AnimatedContent
+              distance={100}
+              direction="vertical"
+              duration={0.2}
+              ease="elastic.out(1, 0.5)"
+              blur={0}
+              stagger={0.2}
+              threshold={0.1}
+              className="transition-default w-full flex flex-col items-center"
+            >
               <div className="transition-default w-full">
                 <h3 className="transition-default text-white/90 font-bold font-jet-brains-mono text-lg">
                   {t("about_right_side_item_1")}
@@ -668,7 +953,16 @@ export default function Home() {
                 {t("about_right_side_item_3")}
               </p>
 
-              <div className="transition-default w-full grid min-[900px]:grid-cols-2 min-[400px]:max-[870px]:grid-cols-2 gap-2 mt-6">
+              <AnimatedContent
+                distance={100}
+                direction="vertical"
+                duration={0.2}
+                ease="elastic.out(1, 0.5)"
+                blur={0}
+                stagger={0.2}
+                threshold={0.1}
+                className="transition-default w-full grid min-[900px]:grid-cols-2 min-[400px]:max-[870px]:grid-cols-2 gap-2 mt-6"
+              >
                 {
                   Array(6).fill(0).map((_, i) => (
                     <div
@@ -681,7 +975,7 @@ export default function Home() {
                     </div>
                   ))
                 }
-              </div>
+              </AnimatedContent>
 
               <div className="transition-default w-full flex flex-wrap gap-5 mt-8 pt-5 border-t border-t-accent-primary/10">
                 <div className="transition-default flex flex-col gap-1">
@@ -696,7 +990,10 @@ export default function Home() {
 
                 <Link
                   href={`mailto:"${formatString(process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? "")}" <${(process.env.NEXT_PUBLIC_DEVELOPER_EMAIL ?? "").toLowerCase()}>`}
-                  className="transition-default flex flex-col gap-1"
+                  className={clsx(
+                    "interactive",
+                    "transition-default flex flex-col gap-1",
+                  )}
                 >
                   <span className="transition-default opacity-60 text-sm">
                     Email
@@ -707,9 +1004,348 @@ export default function Home() {
                   </span>
                 </Link>
               </div>
-            </div>
+            </AnimatedContent>
 
+          </AnimatedContent>
+        </AnimatedContent>
+      </div>
+
+      {/* Section 4 -- Methodology */}
+
+      <div
+        ref={methodologyRef}
+        className="transition-default w-full flex flex-col items-center mt-45"
+      >
+        <div className="transition-default max-w-full flex items-center">
+          <div className="transition-default w-8 h-px bg-accent-primary/80 shrink-0" />
+
+          <span className="transition-default max-w-[80%] mx-5 text-accent-primary font-rye truncate">
+            {t("methodology_item_1")}
+          </span>
+
+          <div className="transition-default w-8 h-px bg-accent-primary/80 shrink-0" />
+        </div>
+
+        <AnimatedContent
+          distance={100}
+          direction="vertical"
+          duration={0.2}
+          ease="elastic.out(1, 0.5)"
+          blur={0}
+          stagger={0.1}
+          threshold={0.1}
+          className="transition-default relative min-[1300px]:w-325 w-full min-h-full flex flex-col items-center mt-5"
+        >
+          <div className="transition-default absolute bottom-0 w-full h-0.5 bg-linear-to-r from-transparent from-20% via-accent-primary/20 to-transparent to-80% translate-y-20" />
+
+          <AnimatedContent
+            distance={100}
+            direction="vertical"
+            duration={0.2}
+            ease="elastic.out(1, 0.5)"
+            blur={0}
+            stagger={0.2}
+            threshold={0.1}
+            className="transition-default w-full flex flex-col items-center gap-8 mt-5 px-3"
+          >
+            <h2 className="transition-default text-[clamp(30px,3.5vw,55px)] text-white/90 font-space-grotesk text-center font-bold">
+              <DecryptedText
+                text={t("methodology_item_2")}
+                animateOn="view"
+                effect="scramble"
+                sequential
+                revealDirection="start"
+                speed={40}
+                maxIterations={10}
+                hoverRadius={100}
+                scrambleColor={"var(--accent-primary)"}
+                loop={false}
+                loopDelay={2000}
+                useOriginalCharsOnly={false}
+                characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+"
+                className="revealed"
+                encryptedClassName="encrypted"
+                clickMode="once"
+              />
+            </h2>
+
+            <span className="transition-default text-lg text-center">
+              {t("methodology_item_3")}
+            </span>
+          </AnimatedContent>
+
+          <AnimatedContent
+            distance={100}
+            direction="vertical"
+            duration={0.2}
+            ease="elastic.out(1, 0.5)"
+            blur={0}
+            stagger={0.2}
+            threshold={0.1}
+            className="transition-default w-full grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-5 md:px-10 px-5 mt-15"
+          >
+            {
+              Array(4).fill(0).map((_, i) => (
+                <div
+                  key={i}
+                  className="transition-default relative flex flex-col items-center bg-secondary border border-accent-primary/10 p-8 rounded-2xl overflow-x-hidden lg:hover:shadow-lg lg:hover:shadow-black/30 lg:hover:-translate-y-1 lg:hover:border-accent-primary/30 before:transition-default before:absolute before:top-0 before:w-0 before:h-px before:bg-accent-primary/80 lg:hover:before:w-full"
+                >
+                  <div className="transition-default w-full">
+                    <span className="transition-default font-space-grotesk font-extrabold text-5xl opacity-15">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  <div className="transition-default w-full mt-4">
+                    <span className="transition-default text-white/90 font-space-grotesk font-bold text-lg">
+                      {t(`methodology_card_${i + 1}_item_1`)}
+                    </span>
+                  </div>
+
+                  <div className="transition-default w-full mt-3">
+                    <span className="transition-default">
+                      {t(`methodology_card_${i + 1}_item_2`)}
+                    </span>
+                  </div>
+                </div>
+              ))
+            }
+          </AnimatedContent>
+        </AnimatedContent>
+      </div>
+
+      {/* Section 5 -- Skills */}
+
+      <div
+        ref={skillsRef}
+        className="transition-default w-full flex flex-col items-center mt-35"
+      >
+        <div className="transition-default max-w-full flex items-center">
+          <div className="transition-default w-8 h-px bg-accent-primary/80 shrink-0" />
+
+          <span className="transition-default max-w-[80%] mx-5 text-accent-primary font-rye truncate">
+            {t("skills_item_1")}
+          </span>
+
+          <div className="transition-default w-8 h-px bg-accent-primary/80 shrink-0" />
+        </div>
+
+        <AnimatedContent
+          distance={100}
+          direction="vertical"
+          duration={0.2}
+          ease="elastic.out(1, 0.5)"
+          blur={0}
+          stagger={0.1}
+          threshold={0.1}
+          className="transition-default relative min-[1300px]:w-325 w-full min-h-full flex flex-col items-center mt-5"
+        >
+          <div className="transition-default absolute bottom-0 w-full h-0.5 bg-linear-to-r from-transparent from-20% via-accent-primary/20 to-transparent to-80% translate-y-20" />
+
+          <AnimatedContent
+            distance={100}
+            direction="vertical"
+            duration={0.2}
+            ease="elastic.out(1, 0.5)"
+            blur={0}
+            stagger={0.2}
+            threshold={0.1}
+            className="transition-default w-full flex flex-col items-center gap-4 mt-5 px-3"
+          >
+            <h2 className="transition-default text-[clamp(30px,3.5vw,55px)] text-white/90 font-space-grotesk text-center font-bold">
+              <DecryptedText
+                text={t("skills_item_2")}
+                animateOn="view"
+                effect="scramble"
+                sequential
+                revealDirection="start"
+                speed={40}
+                maxIterations={10}
+                hoverRadius={100}
+                scrambleColor={"var(--accent-primary)"}
+                loop={false}
+                loopDelay={2000}
+                useOriginalCharsOnly={false}
+                characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+"
+                className="revealed"
+                encryptedClassName="encrypted"
+                clickMode="once"
+              />
+            </h2>
+
+            <span className="transition-default text-lg text-center">
+              {t("skills_item_3")}
+            </span>
+          </AnimatedContent>
+
+          <div className="transition-default sticky top-15 w-full flex justify-center items-center sm:px-8 px-5 py-7 z-10">
+            <div className={clsx(
+              "scrollbar-invisible",
+              "transition-default flex items-center gap-5 px-3 overflow-x-auto bg-primary py-2 rounded-full",
+            )}>
+              {
+                Array(6).fill(0).map((_, i) => {
+                  const active = activeFilter == i || (!activeFilter && i == 0);
+
+                  return (
+                    <button
+                      key={i}
+                      onClick={() => setActiveFilter(i == 0 ? null : i)}
+                      className={clsx(
+                        "group interactive",
+                        "transition-default min-w-20 flex justify-center items-center px-3 py-2 border border-accent-primary/10 rounded-2xl shrink-0 cursor-pointer hover:border-accent-primary/20 active:scale-90",
+                        active && "bg-white/90",
+                      )}
+                    >
+                      <span className={clsx(
+                        "transition-default text-sm",
+                        active ? "text-black font-bold" : "group-hover:text-accent-primary",
+                      )}>
+                        {t(`skills_filter_item_${i + 1}`)}
+                      </span>
+                    </button>
+                  )
+                })
+              }
+            </div>
           </div>
+
+          <AnimatedContent
+            distance={100}
+            direction="vertical"
+            duration={0.2}
+            ease="elastic.out(1, 0.5)"
+            blur={0}
+            stagger={0.2}
+            threshold={0.1}
+            className="transition-default w-full grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-5 md:px-10 px-5 mt-5"
+          >
+            {
+              displayedTechs.map((tech, i) => (
+                <SpotlightCard
+                  key={i}
+                  theme="dark"
+                  spotlightColor="var(--accent-primary)"
+                  intensity={0.15}
+                  spotlightSize={240}
+                  softness={0.7}
+                  shape="circle"
+                  borderGlow={0.6}
+                  proximity={80}
+                  smoothing={0.3}
+                  grain={0}
+                  ambient={false}
+                  flare
+                  className={clsx(
+                    "group",
+                    "transition-default flex flex-col gap-3 items-center bg-secondary border border-accent-primary/10 p-8 rounded-2xl lg:hover:shadow-lg lg:hover:shadow-black/30 lg:hover:-translate-y-1 lg:hover:border-accent-primary/30",
+                  )}
+                >
+                  <Image
+                    src={tech.img}
+                    alt={`${tech.name} logo`}
+                    width={100}
+                    height={100}
+                    loading="eager"
+                    className="transition-default size-10 object-contain lg:group-hover:rotate-10 lg:group-hover:-translate-y-1"
+                  />
+
+                  <span className="transition-default text-white/90 font-space-grotesk font-bold text-center">
+                    {tech.name}
+                  </span>
+                </SpotlightCard>
+              ))
+            }
+          </AnimatedContent>
+        </AnimatedContent>
+      </div>
+
+      {/* Section 6 -- Projects */}
+
+      <div
+        ref={projectsRef}
+        className="transition-default w-full flex flex-col items-center mt-35"
+      >
+        <div className="transition-default max-w-full flex items-center">
+          <div className="transition-default w-8 h-px bg-accent-primary/80 shrink-0" />
+
+          <span className="transition-default max-w-[80%] mx-5 text-accent-primary font-rye truncate">
+            {t("projects_item_1")}
+          </span>
+
+          <div className="transition-default w-8 h-px bg-accent-primary/80 shrink-0" />
+        </div>
+
+        <AnimatedContent
+          distance={100}
+          direction="vertical"
+          duration={0.2}
+          ease="elastic.out(1, 0.5)"
+          blur={0}
+          stagger={0.1}
+          threshold={0.1}
+          className="transition-default relative min-[1300px]:w-325 w-full min-h-full flex flex-col items-center mt-5"
+        >
+          <div className="transition-default absolute bottom-0 w-full h-0.5 bg-linear-to-r from-transparent from-20% via-accent-primary/20 to-transparent to-80% translate-y-20" />
+
+          <AnimatedContent
+            distance={100}
+            direction="vertical"
+            duration={0.2}
+            ease="elastic.out(1, 0.5)"
+            blur={0}
+            stagger={0.2}
+            threshold={0.1}
+            className="transition-default w-full flex flex-col items-center gap-4 mt-5 px-3"
+          >
+            <h2 className="transition-default text-[clamp(30px,3.5vw,55px)] text-white/90 font-space-grotesk text-center font-bold">
+              <DecryptedText
+                text={t("projects_item_2")}
+                animateOn="view"
+                effect="scramble"
+                sequential
+                revealDirection="start"
+                speed={40}
+                maxIterations={10}
+                hoverRadius={100}
+                scrambleColor={"var(--accent-primary)"}
+                loop={false}
+                loopDelay={2000}
+                useOriginalCharsOnly={false}
+                characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+"
+                className="revealed"
+                encryptedClassName="encrypted"
+                clickMode="once"
+              />
+            </h2>
+
+            <span className="transition-default text-lg text-center">
+              {t("projects_item_3")}
+            </span>
+          </AnimatedContent>
+
+          <AnimatedContent
+            distance={100}
+            direction="vertical"
+            duration={0.2}
+            ease="elastic.out(1, 0.5)"
+            blur={0}
+            stagger={0.2}
+            threshold={0.1}
+            className="transition-default w-full grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5 md:px-10 px-5 mt-15"
+          >
+            {
+              PROJECTS.map((project, i) => {
+                return (
+                  <Card
+                    key={i}
+                    project={project}
+                  />
+                )
+              })
+            }
+
+          </AnimatedContent>
         </AnimatedContent>
       </div>
     </Container>

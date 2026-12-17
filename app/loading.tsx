@@ -21,7 +21,7 @@ export default function Loading() {
         >
             <div className="transition-default flex flex-col items-center gap-5">
                 <Image
-                    src="/img/logo.png"
+                    src="/img/logo.webp"
                     alt="Logo"
                     width={100}
                     height={100}

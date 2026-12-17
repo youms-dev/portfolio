@@ -5,22 +5,51 @@ import { SectionsRefs } from "@/types/navigation";
 import { formatString } from "@/utils/tools";
 import clsx from "clsx";
 import Image from "next/image";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { HTMLAttributes, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-interface NavLinkProps {
+// Ordre des sections dans le document
+const SECTIONS_ORDER: (keyof SectionsRefs)[] = [
+    "homeRef",
+    "carouselRef",
+    "aboutRef",
+    "methodologyRef",
+    "skillsRef",
+    "projectsRef",
+    "experienceRef",
+    "servicesRef",
+    "contactRef",
+];
+
+// Sous-ensemble des sections présentes dans la navbar, dans l'ordre des liens
+const NAV_SECTIONS: (keyof SectionsRefs)[] = [
+    "homeRef",
+    "aboutRef",
+    "skillsRef",
+    "projectsRef",
+    "experienceRef",
+    "servicesRef",
+    "contactRef",
+];
+
+const MARKER_OFFSET = 100;
+
+interface NavLinkProps extends HTMLAttributes<HTMLDivElement> {
     title: string;
     active: boolean;
     navbarActive: boolean;
 }
 
-const NavLink = memo(({ title, active, navbarActive }: NavLinkProps) => {
+const NavLink = memo(({ title, active, navbarActive, ...rest }: NavLinkProps) => {
     return (
-        <div className={clsx(
-            "group interactive",
-            "transition-default relative w-28 h-10 flex flex-col items-center cursor-pointer active:scale-90",
-            !navbarActive && "max-[1180px]:delay-200 max-[1180px]:translate-y-[-100dvh]",
-        )}>
+        <div
+            {...rest}
+            className={clsx(
+                "group interactive",
+                "transition-default relative w-28 h-10 flex flex-col items-center cursor-pointer active:scale-90",
+                !navbarActive && "max-[1180px]:delay-200 max-[1180px]:translate-y-[-100dvh]",
+            )}
+        >
             {
                 active && (
                     <div className="transition-default absolute w-[120%] h-full bg-white/3 rounded-2xl pointer-events-none" />
@@ -53,9 +82,11 @@ export const Nav = ({ refs }: Props) => {
     const { changeLanguage } = useLanguage();
     const [navbarActive, setNavbarActive] = useState<boolean>(false);
     const random = useRef<number>(0);
+    const [activeLink, setActiveLink] = useState<number | null>(0);
+    const resizeTimeout = useRef<ReturnType<typeof setTimeout>>(null);
 
     const links = useMemo(() => {
-        return (Array(7)
+        return (Array(NAV_SECTIONS.length)
             .fill(0)
             .map((_, i) => t(`nav_link_${i + 1}`))
         );
@@ -67,8 +98,61 @@ export const Nav = ({ refs }: Props) => {
     }, []);
 
     useEffect(() => {
-        console.log(refs);
-    }, []);
+        const onScroll = () => {
+            if (!refs) return;
+
+            let current: keyof SectionsRefs | null = null;
+
+            for (const key of SECTIONS_ORDER) {
+                const item = refs[key];
+
+                if (!item.current) continue;
+
+                const { top } = item.current.getBoundingClientRect();
+
+                if (top > MARKER_OFFSET) break;
+
+                current = key;
+            }
+
+            const index = current ? NAV_SECTIONS.indexOf(current) : -1;
+
+            setActiveLink(index === -1 ? null : index);
+        }
+
+        const onResize = () => {
+            resizeTimeout.current && clearTimeout(resizeTimeout.current);
+            resizeTimeout.current = setTimeout(onScroll, 200);
+        }
+
+        onScroll();
+
+        window.addEventListener("scroll", onScroll);
+        window.addEventListener("resize", onResize);
+
+        return () => {
+            resizeTimeout.current && clearTimeout(resizeTimeout.current);
+            window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("resize", onResize);
+        }
+    }, [refs]);
+
+    const handleLinkClick = useCallback((index: number) => {
+        if (!refs) return;
+
+        const item = refs[NAV_SECTIONS[index]].current;
+
+        if (item && activeLink != index) {
+            const { top } = item.getBoundingClientRect();
+
+            window.scrollTo({
+                top: window.scrollY + top - MARKER_OFFSET,
+                behavior: "smooth",
+            });
+        }
+
+        setNavbarActive(false);
+    }, [refs, activeLink]);
 
     return (
         <nav className="transition-default fixed top-0 min-[1300px]:w-280 w-[95%] h-16 bg-black z-1000 rounded-full translate-y-5">
@@ -78,7 +162,7 @@ export const Nav = ({ refs }: Props) => {
 
                 <div className="transition-default flex max-[270px]:hidden items-center gap-1 min-[1180px]:shrink-0">
                     <Image
-                        src="/img/logo.png"
+                        src="/img/logo.webp"
                         alt="Logo"
                         width={40}
                         height={40}
@@ -115,8 +199,9 @@ export const Nav = ({ refs }: Props) => {
                                     <NavLink
                                         key={i}
                                         title={l}
-                                        active={i == 2}
+                                        active={activeLink == i}
                                         navbarActive={navbarActive}
+                                        onClick={() => handleLinkClick(i)}
                                     />
                                 ))
                             }
