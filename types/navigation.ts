@@ -8,6 +8,5 @@ export type SectionsRefs = {
     skillsRef: RefObject<HTMLDivElement | null>;
     projectsRef: RefObject<HTMLDivElement | null>;
     experienceRef: RefObject<HTMLDivElement | null>;
-    servicesRef: RefObject<HTMLDivElement | null>;
     contactRef: RefObject<HTMLDivElement | null>;
 } 

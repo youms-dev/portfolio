@@ -10,6 +10,7 @@ interface Props extends HTMLAttributes<HTMLButtonElement> {
     width?: number | `${string}%`;
     height?: number | `${string}%`;
     children: ReactNode;
+    type?: HTMLButtonElement["type"];
 }
 
 /**
@@ -28,7 +29,7 @@ interface Props extends HTMLAttributes<HTMLButtonElement> {
  * @returns Button component
  */
 
-export const Button = memo(forwardRef<HTMLButtonElement, Props>(({ rounded = 12, variant = 1, width = 150, height = 45, children, ...rest }: Props, buttonRef) => {
+export const Button = memo(forwardRef<HTMLButtonElement, Props>(({ rounded = 12, variant = 1, width = 150, height = 45, children, type = "button", ...rest }: Props, buttonRef) => {
     const ref = useRef<HTMLDivElement>(null);
     const style = {
         width,
@@ -90,6 +91,7 @@ export const Button = memo(forwardRef<HTMLButtonElement, Props>(({ rounded = 12,
         <button
             {...rest}
             ref={buttonRef}
+            type={type}
             style={style}
             className={clsx(
                 "group interactive",

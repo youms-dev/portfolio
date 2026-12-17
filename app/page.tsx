@@ -9,14 +9,16 @@ import ReflectiveCard from "@/components/react-bits/reflective-card";
 import ShinyText from "@/components/react-bits/shiny-text";
 import SpotlightCard from "@/components/react-bits/spotlight-card";
 import TextType from "@/components/react-bits/typed-text";
+import { EXPERIENCES, ExperienceType } from "@/contants/experiences";
 import { PROJECTS, ProjectType } from "@/contants/projects";
 import { formatString } from "@/utils/tools";
 import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { forwardRef, HTMLAttributes, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FaDownload, FaLongArrowAltRight } from "react-icons/fa";
+import { FaEnvelopeOpenText, FaPhone } from "react-icons/fa6";
 import { GoArrowUpRight } from "react-icons/go";
 
 const TECHS = [
@@ -163,11 +165,11 @@ const FILTER_TECHS = [
   },
 ];
 
-interface CardProps {
+interface ProjectCardProps {
   project: ProjectType;
 }
 
-const Card = memo(({ project }: CardProps) => {
+const ProjectCard = memo(({ project }: ProjectCardProps) => {
   const { t, i18n } = useTranslation();
   const [expand, setExpand] = useState<boolean>(false);
 
@@ -188,6 +190,7 @@ const Card = memo(({ project }: CardProps) => {
             fill
             sizes="(max-width: 800px) 50vw, 100vw"
             loading="eager"
+            blurDataURL="/img/logo_blur.webp"
             className="transition-default aspect-video"
           />
         </div>
@@ -269,6 +272,103 @@ const Card = memo(({ project }: CardProps) => {
   );
 });
 
+interface ExperienceCardProps {
+  experience: ExperienceType;
+  index: number;
+}
+
+const ExperienceCard = memo(({ experience: exp, index }: ExperienceCardProps) => {
+  const { t, i18n } = useTranslation();
+  const lng = useMemo(() => i18n.language == "fr" ? "fr" : "en", [i18n.language]);
+
+  return (
+    <div className={clsx(
+      "group",
+      "transition-default relative flex sm:gap-10 gap-5",
+    )}>
+
+      {/* Left side */}
+
+      <div className="transition-default flex flex-col items-center shrink-0">
+        <div className="transition-default size-5 border-2 border-accent-primary/50 rounded-full shrink-0 lg:group-hover:bg-accent-primary" />
+
+        <div className={clsx(
+          "transition-default w-px h-full rounded-full",
+          index <= EXPERIENCES.length - 3 && "bg-accent-primary/50",
+          index == EXPERIENCES.length - 2 && "bg-linear-to-b from-accent-primary/40 to-accent-primary/20",
+          index == EXPERIENCES.length - 1 && "bg-linear-to-b from-accent-primary/20 to-accent-primary/5",
+        )} />
+      </div>
+
+      {/* Right side */}
+
+      <div className="transition-default w-full pb-10">
+        <div className="transition-default w-full flex flex-col bg-secondary border border-accent-primary/10 rounded-2xl p-5 lg:group-hover:translate-x-2 lg:group-hover:border-accent-primary/30">
+          <span className="transition-default flex items-center gap-3 text-xs text-accent-primary font-jet-brains-mono font-medium tracking-widest">
+            <span>
+              {exp.from[lng]}
+            </span>
+
+            <span>
+              &mdash;
+            </span>
+
+            <span>
+              {exp.to[lng]}
+            </span>
+          </span>
+
+          <span className="transition-default font-jet-brains-mono font-medium text-white/90 mt-5">
+            {exp.role[lng]}
+          </span>
+
+          <p className="transition-default mt-3 whitespace-pre-line">
+            {exp.explanation[lng]}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+});
+
+interface InputProps extends HTMLAttributes<HTMLInputElement> {
+  label: string;
+  value: string;
+  placeholder: string;
+}
+
+const Input = memo(forwardRef(({ label, value, placeholder, ...rest }: InputProps, inputRef) => {
+  const ref = useRef<HTMLInputElement>(null);
+
+  const handleRef = useCallback((entry: HTMLInputElement | null) => {
+    if (typeof inputRef == "function") {
+      inputRef(entry);
+    }
+    else if (entry && inputRef) {
+      inputRef.current = entry;
+    }
+
+    ref.current = entry;
+  }, [inputRef]);
+
+  return (
+    <div className="transition-default w-full flex flex-col items-center gap-2">
+      <label className="transition-default self-start">
+        {label}
+      </label>
+
+      <input
+        {...rest}
+        ref={handleRef}
+        type="text"
+        placeholder={placeholder}
+        value={value}
+        className="transition-default w-full h-12 bg-white/2 border border-accent-primary/10 rounded-xl px-5 text-white/80 caret-accent-primary placeholder:text-accent-primary/30 focus:transition-none focus:outline-1 focus:outline-accent-primary/50"
+      />
+    </div>
+  );
+}));
+
 export default function Home() {
   const [firstSectionHeight, setFirstSectionHeight] = useState<number>(0);
   const { t, i18n } = useTranslation();
@@ -282,9 +382,19 @@ export default function Home() {
   const skillsRef = useRef<HTMLDivElement>(null);
   const projectsRef = useRef<HTMLDivElement>(null);
   const experienceRef = useRef<HTMLDivElement>(null);
-  const servicesRef = useRef<HTMLDivElement>(null);
   const contactRef = useRef<HTMLDivElement>(null);
   const [activeFilter, setActiveFilter] = useState<number | null>(null);
+  const initialInputsValues = {
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  }
+  const [inputsValues, setInputsValues] = useState<typeof initialInputsValues>(initialInputsValues);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const subjectRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   const displayedTechs = useMemo(() => {
     if (!activeFilter) return FILTER_TECHS;
@@ -345,7 +455,6 @@ export default function Home() {
         skillsRef,
         projectsRef,
         experienceRef,
-        servicesRef,
         contactRef,
       }}
     >
@@ -1260,7 +1369,62 @@ export default function Home() {
         </AnimatedContent>
       </div>
 
-      {/* Section 6 -- Projects */}
+      {/* Section 6 -- Random section */}
+
+      <div className="transition-default w-full flex flex-col items-center mt-50 px-5">
+        <AnimatedContent
+          distance={100}
+          direction="vertical"
+          duration={0.2}
+          ease="elastic.out(1, 0.5)"
+          blur={0}
+          stagger={0.1}
+          threshold={0.1}
+          className="transition-default relative min-[1300px]:w-325 md:max-w-200 w-full min-h-full flex flex-col items-center gap-5 bg-secondary border border-accent-primary/10 rounded-2xl p-10"
+        >
+          <h2 className="transition-default text-white/90 font-bold text-[clamp(20px,2.5vw,45px)] font-space-grotesk text-center">
+            {t("random_section_item_1")}
+          </h2>
+
+          <span className="transition-default text-center">
+            {t("random_section_item_2")}
+          </span>
+
+          <div className="transition-default max-w-full flex flex-wrap justify-center gap-5">
+            <Button
+              variant={2}
+              width={200}
+              height={50}
+              rounded={9999}
+              onClick={() => {
+                window.scrollTo({
+                  top: window.scrollY + (contactRef.current?.getBoundingClientRect().top ?? 0) - 100,
+                  behavior: "smooth",
+                });
+              }}
+            >
+              <span className="transition-default truncate text-black font-medium">
+                {t("random_section_item_3")}
+              </span>
+
+              <FaLongArrowAltRight className="transition-default text-black translate-y-px ml-2" />
+            </Button>
+
+            <Button
+              width={180}
+              height={50}
+              rounded={9999}
+              onClick={() => window.open(`mailto:"${process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? ""}" <${process.env.NEXT_PUBLIC_DEVELOPER_EMAIL ?? ""}>`)}
+            >
+              <span className="transition-default truncate font-medium text-accent-primary">
+                {t("random_section_item_4")}
+              </span>
+            </Button>
+          </div>
+        </AnimatedContent>
+      </div>
+
+      {/* Section 7 -- Projects */}
 
       <div
         ref={projectsRef}
@@ -1337,7 +1501,7 @@ export default function Home() {
             {
               PROJECTS.map((project, i) => {
                 return (
-                  <Card
+                  <ProjectCard
                     key={i}
                     project={project}
                   />
@@ -1348,6 +1512,309 @@ export default function Home() {
           </AnimatedContent>
         </AnimatedContent>
       </div>
+
+      {/* Section 8 -- Experience */}
+
+      <div
+        ref={experienceRef}
+        className="transition-default w-full flex flex-col items-center mt-35"
+      >
+        <div className="transition-default max-w-full flex items-center">
+          <div className="transition-default w-8 h-px bg-accent-primary/80 shrink-0" />
+
+          <span className="transition-default max-w-[80%] mx-5 text-accent-primary font-rye truncate">
+            {t("contact_item_1")}
+          </span>
+
+          <div className="transition-default w-8 h-px bg-accent-primary/80 shrink-0" />
+        </div>
+
+        <AnimatedContent
+          distance={100}
+          direction="vertical"
+          duration={0.2}
+          ease="elastic.out(1, 0.5)"
+          blur={0}
+          stagger={0.1}
+          threshold={0.1}
+          className="transition-default relative min-[1300px]:w-325 w-full min-h-full flex flex-col items-center mt-5"
+        >
+          <div className="transition-default absolute bottom-0 w-full h-0.5 bg-linear-to-r from-transparent from-20% via-accent-primary/20 to-transparent to-80%" />
+
+          <AnimatedContent
+            distance={100}
+            direction="vertical"
+            duration={0.2}
+            ease="elastic.out(1, 0.5)"
+            blur={0}
+            stagger={0.2}
+            threshold={0.1}
+            className="transition-default w-full flex flex-col items-center gap-4 mt-5 px-3"
+          >
+            <h2 className="transition-default text-[clamp(30px,3.5vw,55px)] text-white/90 font-space-grotesk text-center font-bold">
+              <DecryptedText
+                text={t("experience_item_2")}
+                animateOn="view"
+                effect="scramble"
+                sequential
+                revealDirection="start"
+                speed={40}
+                maxIterations={10}
+                hoverRadius={100}
+                scrambleColor={"var(--accent-primary)"}
+                loop={false}
+                loopDelay={2000}
+                useOriginalCharsOnly={false}
+                characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+"
+                className="revealed"
+                encryptedClassName="encrypted"
+                clickMode="once"
+              />
+            </h2>
+
+            <span className="transition-default text-lg text-center">
+              {t("experience_item_3")}
+            </span>
+          </AnimatedContent>
+
+          <AnimatedContent
+            distance={100}
+            direction="vertical"
+            duration={0.2}
+            ease="elastic.out(1, 0.5)"
+            blur={0}
+            stagger={0.2}
+            threshold={0.1}
+            className="transition-default w-full flex flex-col xl:px-50 lg:px-30 sm:px-15 px-5 mt-15"
+          >
+            {
+              EXPERIENCES.map((exp, i) => {
+                return (
+                  <ExperienceCard
+                    key={i}
+                    experience={exp}
+                    index={i}
+                  />
+                )
+              })
+            }
+          </AnimatedContent>
+        </AnimatedContent>
+      </div>
+
+      {/* Section 9 -- Contact */}
+
+      <div
+        ref={contactRef}
+        className="transition-default w-full flex flex-col items-center mt-35"
+      >
+        <div className="transition-default max-w-full flex items-center">
+          <div className="transition-default w-8 h-px bg-accent-primary/80 shrink-0" />
+
+          <span className="transition-default max-w-[80%] mx-5 text-accent-primary font-rye truncate">
+            {t("contact_item_1")}
+          </span>
+
+          <div className="transition-default w-8 h-px bg-accent-primary/80 shrink-0" />
+        </div>
+
+        <AnimatedContent
+          distance={100}
+          direction="vertical"
+          duration={0.2}
+          ease="elastic.out(1, 0.5)"
+          blur={0}
+          stagger={0.1}
+          threshold={0.1}
+          className="transition-default relative min-[1300px]:w-325 w-full min-h-full flex flex-col items-center mt-5"
+        >
+          <AnimatedContent
+            distance={100}
+            direction="vertical"
+            duration={0.2}
+            ease="elastic.out(1, 0.5)"
+            blur={0}
+            stagger={0.2}
+            threshold={0.1}
+            className="transition-default w-full flex flex-col items-center gap-4 mt-5 px-3"
+          >
+            <h2 className="transition-default text-[clamp(30px,3.5vw,55px)] text-white/90 font-space-grotesk text-center font-bold">
+              <DecryptedText
+                text={t("contact_item_2")}
+                animateOn="view"
+                effect="scramble"
+                sequential
+                revealDirection="start"
+                speed={40}
+                maxIterations={10}
+                hoverRadius={100}
+                scrambleColor={"var(--accent-primary)"}
+                loop={false}
+                loopDelay={2000}
+                useOriginalCharsOnly={false}
+                characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+"
+                className="revealed"
+                encryptedClassName="encrypted"
+                clickMode="once"
+              />
+            </h2>
+
+            <span className="transition-default text-lg text-center">
+              {t("contact_item_3")}
+            </span>
+          </AnimatedContent>
+
+          <AnimatedContent
+            distance={100}
+            direction="vertical"
+            duration={0.2}
+            ease="elastic.out(1, 0.5)"
+            blur={0}
+            stagger={0.2}
+            threshold={0.1}
+            className="transition-default w-full flex max-[900px]:flex-col max-[900px]:items-center gap-10 lg:px-30 md:px-15 px-5 mt-15"
+          >
+
+            {/* Left side */}
+
+            <div className="transition-default min-[500px]:w-90 w-full h-max flex flex-col bg-secondary border border-white/5 rounded-2xl px-5 py-10 shrink-0 min-[500px]:max-[900px]:self-start">
+              <h4 className="transition-default text-white/90 font-bold self-start text-xl">
+                {t("contact_left_side_item_1")}
+              </h4>
+
+              <span className="transition-default mt-4">
+                {t("contact_left_side_item_2")}
+              </span>
+
+              <div className="transition-default w-full flex flex-col items-center gap-5 mt-5">
+                <div className="transition-default w-full flex items-center gap-3">
+                  <div className="transition-default size-10 flex justify-center items-center bg-secondary rounded-lg border border-white/5">
+                    <FaEnvelopeOpenText className="transition-default shrink-0 text-white/80" />
+                  </div>
+
+                  <div className="transition-default flex flex-col">
+                    <span className="transition-default text-sm">
+                      Email
+                    </span>
+
+                    <Link
+                      href={`mailto:"${process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? ""}" <${process.env.NEXT_PUBLIC_DEVELOPER_EMAIL ?? ""}>`}
+                      className={clsx(
+                        "interactive",
+                        "transition-default text-accent-primary",
+                      )}
+                    >
+                      {process.env.NEXT_PUBLIC_DEVELOPER_EMAIL}
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="transition-default w-full flex items-center gap-3">
+                  <div className="transition-default size-10 flex justify-center items-center bg-secondary rounded-lg border border-white/5">
+                    <FaPhone className="transition-default shrink-0 text-white/80" />
+                  </div>
+
+                  <div className="transition-default flex flex-col">
+                    <span className="transition-default text-sm">
+                      {t("contact_left_side_item_3")}
+                    </span>
+
+                    <Link
+                      href={`tel:${String(process.env.NEXT_PUBLIC_DEVELOPER_PHONE ?? "").replaceAll(" ", "")}`}
+                      className={clsx(
+                        "interactive",
+                        "transition-default text-accent-primary",
+                      )}
+                    >
+                      {process.env.NEXT_PUBLIC_DEVELOPER_PHONE}
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+              }}
+              className="transition-default min-[600px]:max-[900px]:w-120 w-full flex flex-col items-center gap-5 px-5 py-10 bg-secondary border border-accent-primary/10 rounded-2xl"
+            >
+              <div className="transition-default w-full flex items-center gap-5">
+                <div className="transition-default w-1/2">
+                  <Input
+                    ref={nameRef}
+                    label={t("contact_form_item_1")}
+                    placeholder="John doe"
+                    value={inputsValues.name}
+                    onChange={(e) => setInputsValues(prev => ({
+                      ...prev,
+                      name: e.target.value,
+                    }))}
+                  />
+                </div>
+
+                <div className="transition-default w-1/2">
+                  <Input
+                    ref={emailRef}
+                    label={t("contact_form_item_2")}
+                    placeholder="email@example.com"
+                    value={inputsValues.email}
+                    onChange={(e) => setInputsValues(prev => ({
+                      ...prev,
+                      email: e.target.value,
+                    }))}
+                  />
+                </div>
+              </div>
+
+              <div className="transition-default w-full">
+                <Input
+                  ref={subjectRef}
+                  label={t("contact_form_item_3")}
+                  placeholder={t("contact_form_item_6")}
+                  value={inputsValues.subject}
+                  onChange={(e) => setInputsValues(prev => ({
+                    ...prev,
+                    subject: e.target.value,
+                  }))}
+                />
+              </div>
+
+              <div className="transition-default w-full flex flex-col items-center gap-1">
+                <label className="transition-default self-start">
+                  {t("contact_form_item_4")}
+                </label>
+
+                <textarea
+                  ref={messageRef}
+                  placeholder={t("contact_form_item_7")}
+                  value={inputsValues.subject}
+                  onChange={(e) => setInputsValues(prev => ({
+                    ...prev,
+                    subject: e.target.value,
+                  }))}
+                  className="transition-default w-full min-h-30 max-h-50 bg-white/2 border border-accent-primary/10 rounded-xl px-5 py-3 text-white/80 caret-accent-primary placeholder:text-accent-primary/30 focus:transition-none focus:outline-1 focus:outline-accent-primary/50"
+                />
+              </div>
+
+              <div className="transition-default w-full flex justify-center px-5 mt-5">
+                <Button
+                  type="submit"
+                  variant={2}
+                  width="100%"
+                  rounded={9999}
+                >
+                  <span className="transition-default text-black font-bold">
+                    {t("contact_form_item_5")}
+                  </span>
+                </Button>
+              </div>
+            </form>
+
+          </AnimatedContent>
+        </AnimatedContent>
+      </div>
+
     </Container>
   );
 }

@@ -8,7 +8,6 @@ import Image from "next/image";
 import { HTMLAttributes, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-// Ordre des sections dans le document
 const SECTIONS_ORDER: (keyof SectionsRefs)[] = [
     "homeRef",
     "carouselRef",
@@ -17,18 +16,15 @@ const SECTIONS_ORDER: (keyof SectionsRefs)[] = [
     "skillsRef",
     "projectsRef",
     "experienceRef",
-    "servicesRef",
     "contactRef",
 ];
 
-// Sous-ensemble des sections présentes dans la navbar, dans l'ordre des liens
 const NAV_SECTIONS: (keyof SectionsRefs)[] = [
     "homeRef",
     "aboutRef",
     "skillsRef",
     "projectsRef",
     "experienceRef",
-    "servicesRef",
     "contactRef",
 ];
 
@@ -160,7 +156,10 @@ export const Nav = ({ refs }: Props) => {
 
                 {/* Logo */}
 
-                <div className="transition-default flex max-[270px]:hidden items-center gap-1 min-[1180px]:shrink-0">
+                <div
+                    onClick={() => handleLinkClick(0)}
+                    className="transition-default flex max-[270px]:hidden items-center gap-1 min-[1180px]:shrink-0"
+                >
                     <Image
                         src="/img/logo.webp"
                         alt="Logo"

@@ -4,6 +4,7 @@ import { MOBILE_REGEX } from "@/contants/regex";
 import { SectionsRefs } from "@/types/navigation";
 import clsx from "clsx";
 import { forwardRef, HTMLAttributes, memo, ReactNode, useEffect, useRef, useState } from "react";
+import { Footer } from "./footer";
 import { Nav } from "./nav";
 
 interface Props extends HTMLAttributes<HTMLElement> {
@@ -129,6 +130,12 @@ export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center
             {/* Kids */}
 
             {children}
+
+            {
+                navigation && (
+                    <Footer />
+                )
+            }
         </main>
     );
 }));
