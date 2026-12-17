@@ -1,6 +1,6 @@
 "use client";
 
-import { MOBILE_REGEX } from "@/contants/regex";
+import { MOBILE_REGEX } from "@/constants/regex";
 import { SectionsRefs } from "@/types/navigation";
 import clsx from "clsx";
 import { forwardRef, HTMLAttributes, memo, ReactNode, useEffect, useRef, useState } from "react";
