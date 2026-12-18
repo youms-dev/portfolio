@@ -1,8 +1,9 @@
 import { LanguageProvider } from "@/hooks/use-language";
+import { ToastProvider } from "@/hooks/use-toast";
 import { formatString } from "@/utils/tools";
 import clsx from "clsx";
 import type { Metadata } from "next";
-import { Inter, Lobster_Two, Space_Grotesk, Rye, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Lobster_Two, Rye, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -55,7 +56,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="w-dw min-h-dvh flex flex-col bg-primary overflow-x-hidden text-text-secondary font-inter *:selection:text-white *:selection:bg-selection">
         <LanguageProvider>
-          {children}
+          <ToastProvider>
+            {children}
+          </ToastProvider>
         </LanguageProvider>
       </body>
     </html>

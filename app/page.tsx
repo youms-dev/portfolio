@@ -1508,7 +1508,6 @@ export default function Home() {
                 )
               })
             }
-
           </AnimatedContent>
         </AnimatedContent>
       </div>
@@ -1539,7 +1538,7 @@ export default function Home() {
           threshold={0.1}
           className="transition-default relative min-[1300px]:w-325 w-full min-h-full flex flex-col items-center mt-5"
         >
-          <div className="transition-default absolute bottom-0 w-full h-0.5 bg-linear-to-r from-transparent from-20% via-accent-primary/20 to-transparent to-80%" />
+          <div className="transition-default absolute bottom-0 w-full h-0.5 bg-linear-to-r from-transparent from-20% via-accent-primary/20 to-transparent to-80% translate-y-10" />
 
           <AnimatedContent
             distance={100}
@@ -1606,7 +1605,7 @@ export default function Home() {
 
       <div
         ref={contactRef}
-        className="transition-default w-full flex flex-col items-center mt-35"
+        className="transition-default w-full flex flex-col items-center mt-25"
       >
         <div className="transition-default max-w-full flex items-center">
           <div className="transition-default w-8 h-px bg-accent-primary/80 shrink-0" />
@@ -1810,11 +1809,9 @@ export default function Home() {
                 </Button>
               </div>
             </form>
-
           </AnimatedContent>
         </AnimatedContent>
       </div>
-
     </Container>
   );
 }

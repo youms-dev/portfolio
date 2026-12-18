@@ -43,18 +43,18 @@ const NavLink = memo(({ title, active, navbarActive, ...rest }: NavLinkProps) =>
             className={clsx(
                 "group interactive",
                 "transition-default relative w-28 h-10 flex flex-col items-center cursor-pointer active:scale-90",
-                !navbarActive && "max-[1180px]:delay-200 max-[1180px]:translate-y-[-100dvh]",
+                !navbarActive && "max-[1100px]:delay-200 max-[1100px]:translate-y-[-100dvh]",
             )}
         >
             {
                 active && (
-                    <div className="transition-default absolute w-[120%] h-full bg-white/3 rounded-2xl pointer-events-none" />
+                    <div className="transition-default absolute w-[118%] h-full bg-white/3 rounded-2xl pointer-events-none" />
                 )
             }
 
             <div className="transition-default relative size-full flex justify-center items-center z-1">
                 <span className={clsx(
-                    "transition-default",
+                    "transition-default text-sm",
                     active ? "font-medium text-white/70" : "opacity-70 lg:group-hover:text-white/70 lg:group-hover:opacity-100 lg:group-hover:font-medium lg:group-hover:transition-none",
                 )}>
                     {title}
@@ -158,7 +158,7 @@ export const Nav = ({ refs }: Props) => {
 
                 <div
                     onClick={() => handleLinkClick(0)}
-                    className="transition-default flex max-[270px]:hidden items-center gap-1 min-[1180px]:shrink-0"
+                    className="transition-default flex max-[270px]:hidden items-center gap-1 min-[1100px]:shrink-0"
                 >
                     <Image
                         src="/img/logo.webp"
@@ -177,21 +177,21 @@ export const Nav = ({ refs }: Props) => {
                 {/* Links */}
 
                 <div className={clsx(
-                    "min-[1180px]:transition-default max-[1180px]:fixed max-[1180px]:left-0 max-[1180px]:top-0 max-[1180px]:w-full max-[1180px]:h-dvh h-max flex max-[1180px]:justify-center max-[1180px]:pb-10",
-                    navbarActive && "max-[1180px]:transition-default max-[1180px]:max-[1180px]:translate-y-25",
-                    !navbarActive && "max-[1180px]:transition-all max-[1180px]:duration-1000 max-[1180px]:ease-in-out max-[1180px]:translate-y-[calc(100dvh+100dvh*0.5)] max-[1180px]:pointer-events-none",
-                    !navbarActive && random.current >= .5 && "max-[1180px]:animate-[navbar-right-fall_1s_1_ease-in-out]",
-                    !navbarActive && random.current < .5 && "max-[1180px]:animate-[navbar-left-fall_1s_1_ease-in-out]",
+                    "min-[1100px]:transition-default max-[1100px]:fixed max-[1100px]:left-0 max-[1100px]:top-0 max-[1100px]:w-full max-[1100px]:h-dvh h-max flex max-[1100px]:justify-center max-[1100px]:pb-10",
+                    navbarActive && "max-[1100px]:transition-default max-[1100px]:max-[1100px]:translate-y-25",
+                    !navbarActive && "max-[1100px]:transition-all max-[1100px]:duration-1000 max-[1100px]:ease-in-out max-[1100px]:translate-y-[calc(100dvh+100dvh*0.5)] max-[1100px]:pointer-events-none",
+                    !navbarActive && random.current >= .5 && "max-[1100px]:animate-[navbar-right-fall_1s_1_ease-in-out]",
+                    !navbarActive && random.current < .5 && "max-[1100px]:animate-[navbar-left-fall_1s_1_ease-in-out]",
                 )}>
                     <div
                         onClick={toggleNavbar}
-                        className="transition-default absolute left-0 top-0 size-full min-[1180px]:hidden"
+                        className="transition-default absolute left-0 top-0 size-full min-[1100px]:hidden"
                     />
 
-                    <div className="transition-default min-[400px]:max-[1180px]:w-80 max-[400px]:w-[85%] max-[1180px]:h-100 bg-black max-[1180px]:rounded-2xl z-1">
+                    <div className="transition-default min-[400px]:max-[1100px]:w-80 max-[400px]:w-[85%] max-[1100px]:h-100 bg-black max-[1100px]:rounded-2xl z-1">
                         <div className={clsx(
                             "scrollbar-invisible",
-                            "transition-default size-full flex max-[1180px]:flex-col items-center max-[1180px]:gap-3 bg-white/7 max-[1180px]:overflow-y-auto max-[1180px]:py-5 max-[1180px]:rounded-2xl max-[1180px]:shadow-lg max-[1180px]:shadow-black/30",
+                            "transition-default size-full flex max-[1100px]:flex-col items-center max-[1100px]:gap-3 bg-white/7 max-[1100px]:overflow-y-auto max-[1100px]:py-5 max-[1100px]:rounded-2xl max-[1100px]:shadow-lg max-[1100px]:shadow-black/30",
                         )}>
                             {
                                 links.map((l, i) => (
@@ -228,7 +228,7 @@ export const Nav = ({ refs }: Props) => {
                             className="transition-default w-1/2 h-full flex justify-center items-center z-1 cursor-pointer active:scale-90"
                         >
                             <span className={clsx(
-                                "transition-default text-lg text-black",
+                                "transition-default text-black",
                                 i18n.language == "fr" ? "font-bold" : "font-medium text-white/30",
                             )}>
                                 Fr
@@ -240,7 +240,7 @@ export const Nav = ({ refs }: Props) => {
                             className="transition-default w-1/2 h-full flex justify-center items-center z-1 cursor-pointer active:scale-90"
                         >
                             <span className={clsx(
-                                "transition-default text-lg text-black",
+                                "transition-default text-black",
                                 i18n.language == "en" ? "font-bold" : "font-medium text-white/30",
                             )}>
                                 En
@@ -252,7 +252,7 @@ export const Nav = ({ refs }: Props) => {
 
                     <div
                         onClick={toggleNavbar}
-                        className="transition-default relative min-[1180px]:hidden size-6 flex flex-col justify-center items-end gap-1 shrink-0 cursor-pointer sm:mr-5 active:scale-90"
+                        className="transition-default relative min-[1100px]:hidden size-6 flex flex-col justify-center items-end gap-1 shrink-0 cursor-pointer sm:mr-5 active:scale-90"
                     >
                         <div className={clsx(
                             "transition-default w-full h-0.5 bg-accent-primary",

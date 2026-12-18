@@ -6,6 +6,7 @@ import clsx from "clsx";
 import { forwardRef, HTMLAttributes, memo, ReactNode, useEffect, useRef, useState } from "react";
 import { Footer } from "./footer";
 import { Nav } from "./nav";
+import { ScrollToTopButton } from "./scroll-to-top-button";
 
 interface Props extends HTMLAttributes<HTMLElement> {
     children: ReactNode;
@@ -112,7 +113,7 @@ export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center
             <div
                 ref={cursorRef}
                 className={clsx(
-                    "fixed left-0 top-0 size-1.5 bg-accent-primary rounded-full z-2000 pointer-events-none lg:group-[.cursor-active]/html:size-3",
+                    "fixed left-0 top-0 size-1.5 bg-accent-primary rounded-full z-10000 pointer-events-none lg:group-[.cursor-active]/html:size-3",
                     !displayed && "hidden",
                 )}
             />
@@ -122,7 +123,7 @@ export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center
             <div
                 ref={cursorCircleRef}
                 className={clsx(
-                    "transition-all duration-300 ease-linear fixed left-0 top-0 size-10 border border-accent-primary/50 rounded-full z-2000 pointer-events-none lg:group-[.cursor-active]/html:size-15",
+                    "transition-all duration-300 ease-linear fixed left-0 top-0 size-10 border border-accent-primary/50 rounded-full z-10000 pointer-events-none lg:group-[.cursor-active]/html:size-15",
                     !displayed && "hidden",
                 )}
             />
@@ -133,7 +134,10 @@ export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center
 
             {
                 navigation && (
-                    <Footer />
+                    <>
+                        <ScrollToTopButton />
+                        <Footer />
+                    </>
                 )
             }
         </main>

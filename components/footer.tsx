@@ -14,7 +14,7 @@ export const Footer = () => {
         <footer className="transition-default relative w-full flex flex-col items-center mt-20 bg-white/2 pb-5">
             <div className="transition-default absolute top-0 w-full h-0.5 bg-linear-to-r from-transparent from-10% via-accent-primary/50 to-transparent to-90%" />
 
-            <div className="transition-default min-[1300px]:max-w-325 grid min-[5000px]:grid-cols-2 sm:gap-20 gap-5 pt-10 px-3">
+            <div className="transition-default min-[1300px]:max-w-325 grid min-[500px]:grid-cols-2 sm:gap-20 gap-5 pt-10 px-3">
                 <div className="transition-default flex flex-col items-center">
                     <div className="transition-default">
                         <Image
