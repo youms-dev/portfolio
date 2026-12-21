@@ -11,6 +11,7 @@ import SpotlightCard from "@/components/react-bits/spotlight-card";
 import TextType from "@/components/react-bits/typed-text";
 import { EXPERIENCES, ExperienceType } from "@/constants/experiences";
 import { PROJECTS, ProjectType } from "@/constants/projects";
+import { useToast } from "@/hooks/use-toast";
 import { formatString } from "@/utils/tools";
 import clsx from "clsx";
 import Image from "next/image";
@@ -395,6 +396,7 @@ export default function Home() {
   const emailRef = useRef<HTMLInputElement>(null);
   const subjectRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
+  const { setToast } = useToast();
 
   const displayedTechs = useMemo(() => {
     if (!activeFilter) return FILTER_TECHS;
@@ -443,6 +445,10 @@ export default function Home() {
       window.removeEventListener("resize", onResize);
     }
   }, []);
+
+  const handleSendMail = useCallback(async () => {
+    setToast("Yo", "warning", 5000);
+  }, [setToast]);
 
   return (
     <Container
@@ -1522,7 +1528,7 @@ export default function Home() {
           <div className="transition-default w-8 h-px bg-accent-primary/80 shrink-0" />
 
           <span className="transition-default max-w-[80%] mx-5 text-accent-primary font-rye truncate">
-            {t("contact_item_1")}
+            {t("experience_item_1")}
           </span>
 
           <div className="transition-default w-8 h-px bg-accent-primary/80 shrink-0" />
@@ -1735,6 +1741,7 @@ export default function Home() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
+                handleSendMail();
               }}
               className="transition-default min-[600px]:max-[900px]:w-120 w-full flex flex-col items-center gap-5 px-5 py-10 bg-secondary border border-accent-primary/10 rounded-2xl"
             >
