@@ -188,7 +188,7 @@ export const Nav = ({ refs }: Props) => {
                         className="transition-default absolute left-0 top-0 size-full min-[1100px]:hidden"
                     />
 
-                    <div className="transition-default min-[400px]:max-[1100px]:w-80 max-[400px]:w-[85%] max-[1100px]:h-100 bg-black max-[1100px]:rounded-2xl z-1">
+                    <div className="transition-default min-[400px]:max-[1100px]:w-85 max-[400px]:w-[85%] max-[1100px]:h-100 bg-black max-[1100px]:rounded-2xl z-1">
                         <div className={clsx(
                             "scrollbar-invisible",
                             "transition-default size-full flex max-[1100px]:flex-col items-center max-[1100px]:gap-3 bg-white/7 max-[1100px]:overflow-y-auto max-[1100px]:py-5 max-[1100px]:rounded-2xl max-[1100px]:shadow-lg max-[1100px]:shadow-black/30",
