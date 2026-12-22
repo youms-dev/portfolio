@@ -625,7 +625,7 @@ export default function Home() {
 
         <div className="transition-default absolute left-0 top-0 size-full bg-primary/70 z-1" />
 
-        <div className="transition-default min-[1300px]:w-325 w-full min-h-full flex justify-between items-center z-2 md:px-20 px-5 pt-17.5">
+        <div className="transition-default min-[1300px]:w-325 w-full min-h-full flex justify-between items-center z-2 md:px-20 px-5 sm:pt-17.5 pt-25">
 
           {/* Left side */}
 
@@ -1885,8 +1885,8 @@ export default function Home() {
               }}
               className="transition-default min-[600px]:max-[900px]:w-120 w-full flex flex-col items-center gap-5 px-5 py-10 bg-secondary border border-accent-primary/10 rounded-2xl"
             >
-              <div className="transition-default w-full flex items-center gap-5">
-                <div className="transition-default w-1/2">
+              <div className="transition-default w-full flex max-sm:flex-col items-center gap-5">
+                <div className="transition-default sm:w-1/2 w-full">
                   <Input
                     ref={nameRef}
                     label={t("contact_form_item_1")}
@@ -1899,7 +1899,7 @@ export default function Home() {
                   />
                 </div>
 
-                <div className="transition-default w-1/2">
+                <div className="transition-default sm:w-1/2 w-full">
                   <Input
                     ref={emailRef}
                     label={t("contact_form_item_2")}
