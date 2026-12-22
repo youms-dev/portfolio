@@ -1903,6 +1903,7 @@ export default function Home() {
                   <Input
                     ref={emailRef}
                     label={t("contact_form_item_2")}
+                    autoCapitalize="off"
                     placeholder="email@example.com"
                     value={inputsValues.email}
                     onChange={(e) => setInputsValues(prev => ({
