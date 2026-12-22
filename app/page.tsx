@@ -625,11 +625,11 @@ export default function Home() {
 
         <div className="transition-default absolute left-0 top-0 size-full bg-primary/70 z-1" />
 
-        <div className="transition-default min-[1300px]:w-325 w-full min-h-full flex justify-between items-center z-2 md:px-20 px-5 sm:pt-17.5 pt-25">
+        <div className="transition-default min-[1300px]:w-325 w-full min-h-full flex justify-between items-center z-2 md:px-20 px-5 sm:pt-17.5 pt-30">
 
           {/* Left side */}
 
-          <div className="transition-default min-[1000px]:w-1/2 w-full flex flex-col">
+          <div className="transition-default min-[1000px]:w-1/2 w-full flex flex-col pb-10">
             <span className="transition-default text-xl">
               {t("home_item_1")}
             </span>
