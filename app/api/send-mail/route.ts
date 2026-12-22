@@ -161,7 +161,6 @@ export async function POST(req: Request) {
         );
     }
     catch (e) {
-        console.log("Error :", e);
         return Response.json(
             {
                 message: "An error occurred!",
