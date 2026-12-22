@@ -12,8 +12,12 @@ import TextType from "@/components/react-bits/typed-text";
 import { EXPERIENCES, ExperienceType } from "@/constants/experiences";
 import { PROJECTS, ProjectType } from "@/constants/projects";
 import { useToast } from "@/hooks/use-toast";
+import { api } from "@/lib/axios";
+import { ApiErrorResponse } from "@/types/api";
 import { formatString } from "@/utils/tools";
 import clsx from "clsx";
+import { DotStream } from 'ldrs/react';
+import 'ldrs/react/DotStream.css';
 import Image from "next/image";
 import Link from "next/link";
 import { forwardRef, HTMLAttributes, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -397,6 +401,9 @@ export default function Home() {
   const subjectRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const { setToast } = useToast();
+  const [loading, setLoading] = useState<boolean>(false);
+  const loadingRef = useRef<boolean>(false);
+  const [downloading, setDownloading] = useState<boolean>(false);
 
   const displayedTechs = useMemo(() => {
     if (!activeFilter) return FILTER_TECHS;
@@ -447,8 +454,125 @@ export default function Home() {
   }, []);
 
   const handleSendMail = useCallback(async () => {
-    setToast("Yo", "warning", 5000);
-  }, [setToast]);
+    if (loadingRef.current) return;
+
+    if (inputsValues.name.trim().length == 0) {
+      nameRef.current?.focus();
+      return;
+    }
+    else if (inputsValues.email.trim().length == 0) {
+      emailRef.current?.focus();
+      return;
+    }
+    else if (inputsValues.subject.trim().length == 0) {
+      subjectRef.current?.focus();
+      return;
+    }
+    else if (inputsValues.message.trim().length == 0) {
+      messageRef.current?.focus();
+      return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("name", inputsValues.name.trim());
+    formData.append("email", inputsValues.email.trim());
+    formData.append("subject", inputsValues.subject.trim());
+    formData.append("message", inputsValues.message.trim());
+    formData.append("language", i18n.language.toLowerCase());
+
+    try {
+      setLoading(true);
+      loadingRef.current = true;
+
+      const { data: { res: email } } = await api.post("/send-mail", formData, {
+        headers: {
+          "Content-Type": "multipart/formData",
+        },
+      });
+
+      setToast(t("sent_success_item_1"), "success", 5000);
+      setToast(t("sent_success_item_2", { email }), "success", 8000);
+    }
+    catch (e) {
+      const { data } = e as ApiErrorResponse;
+
+      if (data.form) {
+        const error = data.form;
+
+        if (error.format) {
+          if (error.field == 1) setToast(t("name_error_format"), "warning", 3000);
+          else if (error.field == 2) setToast(t("email_error_format"), "warning", 3000);
+          else {
+            setToast(t("error"), "error", 5000);
+          }
+        }
+        else {
+          setToast(t("error"), "error", 5000);
+        }
+      }
+      else {
+        setToast(t("error"), "error", 5000);
+      }
+    }
+    finally {
+      setLoading(false);
+      loadingRef.current = false;
+    }
+  }, [setToast, inputsValues, i18n.language]);
+
+  const handleScroll = useCallback((target: number) => {
+    const scroll = window.scrollY;
+    const top = (() => {
+      if (target == 2) {
+        return aboutRef.current?.getBoundingClientRect().top ?? 0;
+      }
+      else if (target == 3) {
+        return skillsRef.current?.getBoundingClientRect().top ?? 0;
+      }
+      else if (target == 4) {
+        return projectsRef.current?.getBoundingClientRect().top ?? 0;
+      }
+      else if (target == 5) {
+        return experienceRef.current?.getBoundingClientRect().top ?? 0;
+      }
+      else if (target == 6) {
+        return contactRef.current?.getBoundingClientRect().top ?? 0;
+      }
+      else {
+        return homeRef.current?.getBoundingClientRect().top ?? 0;
+      }
+    })();
+
+    window.scrollTo({
+      top: scroll + top - 100,
+      behavior: "smooth",
+    });
+  }, []);
+
+  const handleDownloadResume = useCallback(async () => {
+    const cv = process.env.NEXT_PUBLIC_CV_URL;
+
+    if (!cv) return;
+
+    try {
+      setDownloading(true);
+      const res = await fetch(cv);;
+      const href = URL.createObjectURL(await res.blob());
+      const a = document.createElement("a");
+
+      a.href = href;
+      a.download = `CV_Youmbi_Le-duc.pdf`;
+      a.click();
+      URL.revokeObjectURL(href);
+    }
+    catch {
+      setToast(t("error"), "error", 5000);
+    }
+    finally {
+      setDownloading(false);
+    }
+  }, [setToast, i18n.language]);
 
   return (
     <Container
@@ -571,6 +695,7 @@ export default function Home() {
                   variant={2}
                   width="100%"
                   rounded={9999}
+                  onClick={() => handleScroll(4)}
                 >
                   <span className="transition-default text-black font-medium">
                     {t("home_item_3")}
@@ -585,6 +710,7 @@ export default function Home() {
                   variant={1}
                   width="100%"
                   rounded={9999}
+                  onClick={() => handleScroll(6)}
                 >
                   <span className="transition-default text-accent-primary font-medium">
                     {t("home_item_4")}
@@ -593,16 +719,35 @@ export default function Home() {
               </div>
 
               <button
+                onClick={handleDownloadResume}
+                disabled={downloading}
                 className={clsx(
                   "interactive",
-                  "transition-default min-[500px]:w-40 w-full h-12 flex justify-center items-center gap-3 cursor-pointer shrink-0 rounded-full lg:hover:bg-tertiary lg:hover:gap-5 active:scale-90",
+                  "transition-default relative min-[500px]:w-40 w-full h-12 flex justify-center items-center gap-3 shrink-0 rounded-full overflow-hidden",
+                  downloading ? "pointer-events-none" : " lg:hover:bg-tertiary lg:hover:gap-5 active:scale-90",
                 )}
               >
-                <span className="transition-default text-accent-primary font-medium">
-                  {t("home_item_5")}
-                </span>
+                {
+                  downloading && (
+                    <div className="transition-default absolute size-full flex justify-center items-center">
+                      <DotStream
+                        size="60"
+                        speed="2.5"
+                        color="var(--accent-primary)"
+                      />
+                    </div>
+                  )
+                }
 
-                <FaDownload className="transition-default text-accent-primary ml-2 translate-y-[1.5px] lg:group-hover:translate-x-1.5" />
+                <div className={clsx(
+                  "transition-default size-full flex justify-center items-center gap-3",
+                  downloading && "opacity-30",
+                )}>
+                  <span className="transition-default text-accent-primary font-medium">
+                    {t("home_item_5")}
+                  </span>
+                  <FaDownload className="transition-default text-accent-primary ml-2 translate-y-[1.5px] lg:group-hover:translate-x-1.5" />
+                </div>
               </button>
             </div>
           </div>
@@ -1402,12 +1547,7 @@ export default function Home() {
               width={200}
               height={50}
               rounded={9999}
-              onClick={() => {
-                window.scrollTo({
-                  top: window.scrollY + (contactRef.current?.getBoundingClientRect().top ?? 0) - 100,
-                  behavior: "smooth",
-                });
-              }}
+              onClick={() => handleScroll(6)}
             >
               <span className="transition-default truncate text-black font-medium">
                 {t("random_section_item_3")}
@@ -1794,10 +1934,10 @@ export default function Home() {
                 <textarea
                   ref={messageRef}
                   placeholder={t("contact_form_item_7")}
-                  value={inputsValues.subject}
+                  value={inputsValues.message}
                   onChange={(e) => setInputsValues(prev => ({
                     ...prev,
-                    subject: e.target.value,
+                    message: e.target.value,
                   }))}
                   className="transition-default w-full min-h-30 max-h-50 bg-white/2 border border-accent-primary/10 rounded-xl px-5 py-3 text-white/80 caret-accent-primary placeholder:text-accent-primary/30 focus:transition-none focus:outline-1 focus:outline-accent-primary/50"
                 />
@@ -1809,6 +1949,7 @@ export default function Home() {
                   variant={2}
                   width="100%"
                   rounded={9999}
+                  loading={loading}
                 >
                   <span className="transition-default text-black font-bold">
                     {t("contact_form_item_5")}

@@ -170,7 +170,7 @@ const Toast = memo(({ value, index, expanded, position, mobile, onDelete, id, to
                 className="transition-default w-full min-h-15 flex justify-center items-center bg-white/10 rounded-2xl border border-white/5 px-3 py-2"
             >
                 <p className={clsx(
-                    "transition-default text-center font-light",
+                    "transition-default text-center font-light whitespace-pre-line",
                     (!type || type == "default") && "text-white/80",
                     type == "success" && "text-emerald-500",
                     type == "warning" && "text-yellow-400",

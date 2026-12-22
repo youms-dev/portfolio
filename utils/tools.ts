@@ -7,3 +7,17 @@ export function formatString(entry: string) {
         .join(" ")
     )
 }
+
+export function greet() {
+    const hours = new Date().getHours();
+
+    if (hours > 0 && hours < 12) {
+        return "Bien le bonjour";
+    }
+    else if (hours >= 12 && hours < 16) {
+        return "Bon après-midi";
+    }
+    else {
+        return "Bonsoir";
+    }
+}

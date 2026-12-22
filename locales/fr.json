@@ -79,5 +79,10 @@
     "contact_form_item_6": "J'ai une idée de projet dont j'aimerais vous parler",
     "contact_form_item_7": "Je souhaite mettre sur pied une solution informatique et j'aimerais qu'on en discute.",
     "footer_item_1": "Réseaux",
-    "footer_item_2": "Tout droit réservé"
+    "footer_item_2": "Tout droit réservé",
+    "error": "Vous n'êtes pas connecté à internet",
+    "name_error_format": "Format du nom invalide",
+    "email_error_format": "Format de l'email invalide",
+    "sent_success_item_1": "Message envoyé avec succès",
+    "sent_success_item_2": "Un mail vous a été envoyé à l'adresse {{email}}"
 }

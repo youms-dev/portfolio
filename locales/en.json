@@ -79,5 +79,10 @@
     "contact_form_item_6": "I have a project idea I'd like to discuss with you.",
     "contact_form_item_7": "I'd like to develop a software solution and discuss it with you.",
     "footer_item_1": "Social media",
-    "footer_item_2": "All rights reserved"
+    "footer_item_2": "All rights reserved",
+    "error": "You're not connect to the internet",
+    "name_error_format": "Invalid name format",
+    "email_error_format": "Invalid email format",
+    "sent_success_item_1": "Message sent successfully",
+    "sent_success_item_2": "An email has been sent to {{email}}"
 }

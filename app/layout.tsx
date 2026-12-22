@@ -34,7 +34,7 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${formatString(process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? "")} | Full-Stack Developer`,
+  title: `${formatString(process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? "")} | Full-stack developer`,
   description: "Explore the portfolio of Youms, a full-stack developer passionate about building modern, scalable, and user-focused web and mobile applications. Discover selected projects, technical expertise, and professional experience.",
   icons: "/img/logo.webp",
 };
