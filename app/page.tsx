@@ -892,7 +892,7 @@ export default function Home() {
 
             <div className={clsx(
               "scrollbar-invisible",
-              "transition-default relative min-[500px]:w-110 w-full min-h-100 flex flex-col justify-center gap-1 bg-tertiary rounded-3xl border border-white/5 px-10 pt-10 min-[550px]:pb-25 pb-10 shrink-0 max-[500px]:overflow-x-auto text-nowrap",
+              "transition-default relative min-[500px]:w-110 w-full min-h-100 flex flex-col justify-center gap-1 bg-tertiary rounded-3xl border border-white/5 px-10 py-10 shrink-0 max-[500px]:overflow-x-auto text-nowrap",
             )}>
 
               {/* 1 */}
