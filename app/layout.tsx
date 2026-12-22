@@ -35,8 +35,18 @@ const jetBrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: `${formatString(process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? "")} | Full-stack developer`,
-  description: "Explore the portfolio of Youms, a full-stack developer passionate about building modern, scalable, and user-focused web and mobile applications. Discover selected projects, technical expertise, and professional experience.",
+  description: "Full-stack developer passionate about building modern, scalable, and user-focused web and mobile applications. Discover selected projects, technical expertise, and professional experience.",
   icons: "/img/logo.webp",
+  openGraph: {
+    title: `${formatString(process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? "")} | Full-stack developer`,
+    images: "/img/logo.webp",
+    description: "Full-stack developer passionate about building modern, scalable, and user-focused web and mobile applications. Discover selected projects, technical expertise, and professional experience.",
+    type: "website",
+    url: process.env.NEXT_PUBLIC_ORIGIN_ALLOWED,
+    emails: process.env.NEXT_PUBLIC_DEVELOPER_EMAIL,
+    phoneNumbers: String(process.env.NEXT_PUBLIC_DEVELOPER_PHONE ?? "").replaceAll(" ", ""),
+    siteName: "Portfolio",
+  }
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
