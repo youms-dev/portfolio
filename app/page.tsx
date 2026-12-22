@@ -894,15 +894,6 @@ export default function Home() {
               "scrollbar-invisible",
               "transition-default relative min-[500px]:w-110 w-full min-h-100 flex flex-col justify-center gap-1 bg-tertiary rounded-3xl border border-white/5 px-10 pt-10 min-[550px]:pb-25 pb-10 shrink-0 max-[500px]:overflow-x-auto text-nowrap",
             )}>
-              <div className="transition-default absolute right-0 bottom-0 size-35 flex max-[550px]:hidden flex-col justify-center items-center bg-white/90 translate-10 rounded-full p-2">
-                <span className="transition-default text-3xl text-black font-bold font-jet-brains-mono">
-                  4+
-                </span>
-
-                <span className="transition-default text-black font-bold font-jet-brains-mono text-center text-xs">
-                  {t("about_left_side_item_4")}
-                </span>
-              </div>
 
               {/* 1 */}
 
@@ -1224,7 +1215,7 @@ export default function Home() {
                 className="transition-default w-full grid min-[900px]:grid-cols-2 min-[400px]:max-[870px]:grid-cols-2 gap-2 mt-6"
               >
                 {
-                  Array(6).fill(0).map((_, i) => (
+                  Array(5).fill(0).map((_, i) => (
                     <div
                       key={i}
                       className="transition-default flex items-center px-3 py-2 bg-secondary border border-white/5 rounded-md lg:hover:translate-x-1 lg:hover:border-accent-primary/30"
