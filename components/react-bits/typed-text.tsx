@@ -403,7 +403,12 @@ const TextType = ({
             className: `relative inline-block whitespace-pre-wrap ${className}`,
             ...props
         },
-        <span className="sr-only">{prefix + textArray.join(' ')}</span>,
+        <span
+            suppressHydrationWarning
+            className="sr-only"
+        >
+            {prefix + textArray.join(' ')}
+        </span>,
         <span aria-hidden="true">
             {prefix ? <span style={{ color: prefixColor }}>{prefix}</span> : null}
             {reverseMode && caret}

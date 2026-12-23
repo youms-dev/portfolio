@@ -1,7 +1,7 @@
 "use client";
 
 import i18n from "@/lib/i18n";
-import { createContext, ReactNode, useCallback, useContext } from "react";
+import { createContext, ReactNode, useCallback, useContext, useEffect } from "react";
 import { I18nextProvider, useTranslation } from "react-i18next";
 
 const Context = createContext<{
@@ -19,6 +19,17 @@ export const LanguageProvider = ({ children }: Props) => {
 
     const changeLanguage = useCallback((value: "fr" | "en") => {
         lng.changeLanguage(value);
+    }, []);
+
+    useEffect(() => {
+        const l = navigator.language.split("-").shift() ?? "en";
+        let timeout: ReturnType<typeof setTimeout> | null = null;
+
+        timeout = setTimeout(() => {
+            lng.changeLanguage(l == "fr" ? "fr" : "en");
+        }, 500);
+
+        return () => timeout && clearTimeout(timeout);
     }, []);
 
     return (

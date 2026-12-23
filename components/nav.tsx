@@ -53,10 +53,13 @@ const NavLink = memo(({ title, active, navbarActive, ...rest }: NavLinkProps) =>
             }
 
             <div className="transition-default relative size-full flex justify-center items-center z-1">
-                <span className={clsx(
-                    "transition-default min-[1100px]:text-sm text-xl",
-                    active ? "font-medium text-white/70" : "opacity-70 lg:group-hover:text-white/70 lg:group-hover:opacity-100 lg:group-hover:font-medium lg:group-hover:transition-none",
-                )}>
+                <span
+                    suppressHydrationWarning
+                    className={clsx(
+                        "transition-default min-[1100px]:text-sm text-xl",
+                        active ? "font-medium text-white/70" : "opacity-70 lg:group-hover:text-white/70 lg:group-hover:opacity-100 lg:group-hover:font-medium lg:group-hover:transition-none",
+                    )}
+                >
                     {title}
                 </span>
 

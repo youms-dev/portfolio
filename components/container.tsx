@@ -113,7 +113,7 @@ export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center
             <div
                 ref={cursorRef}
                 className={clsx(
-                    "fixed left-0 top-0 size-1.5 bg-accent-primary rounded-full z-10000 pointer-events-none lg:group-[.cursor-active]/html:size-3",
+                    "fixed left-0 top-0 size-3 bg-accent-primary rounded-full z-10000 pointer-events-none lg:group-[.cursor-active]/html:size-4.5",
                     !displayed && "hidden",
                 )}
             />
@@ -123,7 +123,7 @@ export const Container = memo(forwardRef<HTMLElement, Props>(({ children, center
             <div
                 ref={cursorCircleRef}
                 className={clsx(
-                    "transition-all duration-300 ease-linear fixed left-0 top-0 size-10 border border-accent-primary/50 rounded-full z-10000 pointer-events-none lg:group-[.cursor-active]/html:size-15",
+                    "transition-all duration-300 ease-linear fixed left-0 top-0 size-12 border border-accent-primary/50 rounded-full z-10000 pointer-events-none lg:group-[.cursor-active]/html:size-15",
                     !displayed && "hidden",
                 )}
             />
