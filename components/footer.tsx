@@ -32,7 +32,7 @@ export const Footer = () => {
                     </span>
 
                     <Link
-                        href={`mailto:"${process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? ""}" <${process.env.NEXT_PUBLIC_DEVELOPER_EMAIL ?? ""}>`}
+                        href={`mailto:${process.env.NEXT_PUBLIC_DEVELOPER_EMAIL ?? ""}`}
                         className={clsx(
                             "interactive",
                             "transition-default mt-3",

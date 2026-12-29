@@ -108,18 +108,6 @@ export async function POST(req: Request) {
             ],
         }));
 
-        const devMail = await render(Message({
-            language: "fr",
-            message: [
-                `${greet()} ${process.env.NEXT_PUBLIC_DEVELOPER_NAME},`,
-                `Un potentiel client du nom de ${name} vient de vous envoyer le message qui suit :`,
-                `Nom : ${name}`,
-                `Email : ${email}`,
-                `Sujet : ${subject}`,
-                `${message}`,
-            ],
-        }));
-
         await brevo.transactionalEmails.sendTransacEmail({
             htmlContent: customerMail,
             subject: lng == "fr" ? "Message reçu" : "Email sent successfully",
@@ -135,12 +123,28 @@ export async function POST(req: Request) {
             ],
         });
 
+        const devMail = await render(Message({
+            language: "fr",
+            message: [
+                `${greet()} ${process.env.NEXT_PUBLIC_DEVELOPER_NAME},`,
+                `Un potentiel client du nom de ${name} vient de vous envoyer le message qui suit :`,
+                `Nom : ${name}`,
+                `Email : ${email}`,
+                `Sujet : ${subject}`,
+                `${message}`,
+            ],
+        }));
+
         await brevo.transactionalEmails.sendTransacEmail({
             htmlContent: devMail,
             subject: `Mail de ${process.env.NEXT_PUBLIC_DEVELOPER_NAME}`,
             sender: {
                 email: "portfolio@youms.site",
-                name: "Portfolio",
+                name: process.env.NEXT_PUBLIC_DEVELOPER_NAME,
+            },
+            replyTo: {
+                email,
+                name,
             },
             to: [
                 {

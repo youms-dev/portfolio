@@ -34,7 +34,7 @@ export const Footer = ({ language }: Props) => {
             <Text>
                 Email :
                 &nbsp;
-                <Link href={`mailto:"${process.env.NEXT_PUBLIC_DEVELOPER_NAME}" <${process.env.NEXT_PUBLIC_DEVELOPER_EMAIL}>`}>
+                <Link href={`mailto:${process.env.NEXT_PUBLIC_DEVELOPER_EMAIL}`}>
                     {process.env.NEXT_PUBLIC_DEVELOPER_EMAIL}
                 </Link>
             </Text>

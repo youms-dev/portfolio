@@ -14,7 +14,6 @@ import { PROJECTS, ProjectType } from "@/constants/projects";
 import { useToast } from "@/hooks/use-toast";
 import { api } from "@/lib/axios";
 import { ApiErrorResponse } from "@/types/api";
-import { formatString } from "@/utils/tools";
 import clsx from "clsx";
 import { DotStream } from 'ldrs/react';
 import 'ldrs/react/DotStream.css';
@@ -493,6 +492,8 @@ export default function Home() {
 
       setToast(t("sent_success_item_1"), "success", 5000);
       setToast(t("sent_success_item_2", { email }), "success", 8000);
+
+      setInputsValues(initialInputsValues);
     }
     catch (e) {
       const { data } = e as ApiErrorResponse;
@@ -1115,7 +1116,7 @@ export default function Home() {
 
                   <span className="transition-default text-sm">
                     <Link
-                      href={`mailto:"${formatString(process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? "")}" <${(process.env.NEXT_PUBLIC_DEVELOPER_EMAIL ?? "").toLowerCase()}>`}
+                      href={`mailto:${(process.env.NEXT_PUBLIC_DEVELOPER_EMAIL ?? "").toLowerCase()}`}
                       className="interactive"
                     >
                       <span className="transition-default text-sm text-string">
@@ -1240,7 +1241,7 @@ export default function Home() {
                 </div>
 
                 <Link
-                  href={`mailto:"${formatString(process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? "")}" <${(process.env.NEXT_PUBLIC_DEVELOPER_EMAIL ?? "").toLowerCase()}>`}
+                  href={`mailto:${(process.env.NEXT_PUBLIC_DEVELOPER_EMAIL ?? "").toLowerCase()}`}
                   className={clsx(
                     "interactive",
                     "transition-default flex flex-col gap-1",
@@ -1551,7 +1552,7 @@ export default function Home() {
               width={180}
               height={50}
               rounded={9999}
-              onClick={() => window.open(`mailto:"${process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? ""}" <${process.env.NEXT_PUBLIC_DEVELOPER_EMAIL ?? ""}>`)}
+              onClick={() => window.open(`mailto:${process.env.NEXT_PUBLIC_DEVELOPER_EMAIL ?? ""}`)}
             >
               <span className="transition-default truncate font-medium text-accent-primary">
                 {t("random_section_item_4")}
@@ -1834,7 +1835,7 @@ export default function Home() {
                     </span>
 
                     <Link
-                      href={`mailto:"${process.env.NEXT_PUBLIC_DEVELOPER_NAME ?? ""}" <${process.env.NEXT_PUBLIC_DEVELOPER_EMAIL ?? ""}>`}
+                      href={`mailto:${process.env.NEXT_PUBLIC_DEVELOPER_EMAIL ?? ""}`}
                       className={clsx(
                         "interactive",
                         "transition-default text-accent-primary",
